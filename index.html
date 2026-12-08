@@ -1,165 +1,42 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUS 4.0 – Flash USDT Sender</title>
-
+<title>FUS 4.0 – Transaction Workflow Simulator</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#06152b;
-  color:#eef7ff;
-}
-header{
-  background:#081d38;
-  border-bottom:1px solid #17466a;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.logo{
-  font-size:25px;
-  font-weight:bold;
-  color:#5bd7ff;
-  letter-spacing:1px;
-}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#06152b;color:#eef7ff}
+header{background:#081d38;border-bottom:1px solid #17466a;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#5bd7ff;letter-spacing:1px}
 nav{display:flex;gap:10px;flex-wrap:wrap}
-button{
-  border:0;
-  border-radius:8px;
-  padding:12px 18px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-  background:#168df0;
-  color:white;
-}
-button:hover{background:#0874ce}
-button:disabled{opacity:.6;cursor:not-allowed}
-.secondary{background:#153653}
-.secondary:hover{background:#204d70}
-.copy{background:#087e9f}
-.danger{background:#9d3344}
-main{
-  width:92%;
-  max-width:1050px;
-  margin:35px auto;
-}
-.panel{
-  background:#0b2340;
-  border:1px solid #17466a;
-  border-radius:15px;
-  padding:28px;
-  margin-bottom:22px;
-  box-shadow:0 8px 28px #0003;
-}
+button{border:0;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:bold;cursor:pointer;background:#168df0;color:white}
+button:hover{background:#0874ce}button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#153653}.secondary:hover{background:#204d70}.copy{background:#087e9f}.danger{background:#9d3344}
+main{width:92%;max-width:1050px;margin:35px auto}
+.panel{background:#0b2340;border:1px solid #17466a;border-radius:15px;padding:28px;margin-bottom:22px;box-shadow:0 8px 28px #0003}
 .hero{text-align:center;padding:55px 25px}
-h1{font-size:38px;margin:0 0 15px}
-h2{color:#5bd7ff;margin-top:0}
-p{color:#b9cde0;line-height:1.65}
-.small{font-size:13px;color:#91abc3}
-input,select{
-  width:100%;
-  padding:14px;
-  margin:9px 0 17px;
-  border:1px solid #285276;
-  border-radius:8px;
-  background:#06172c;
-  color:white;
-  font-size:16px;
-}
-label{font-size:14px;color:#c8dced}
-.hidden{display:none!important}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.code-display{
-  font-size:36px;
-  font-weight:bold;
-  letter-spacing:9px;
-  color:#5bd7ff;
-  text-align:center;
-  background:#06172c;
-  padding:20px;
-  border-radius:10px;
-  margin:20px 0;
-}
-.notice{
-  background:#102f4c;
-  border:1px solid #285276;
-  border-radius:9px;
-  padding:14px;
-  color:#c7e9ff;
-  margin:15px 0;
-  line-height:1.5;
-}
-.error{color:#ff9292;margin-top:10px}
-.success{color:#69e6ad;margin-top:10px}
-.progress-track{
-  width:100%;
-  height:11px;
-  border-radius:20px;
-  background:#06172c;
-  overflow:hidden;
-  margin:22px 0 10px;
-  border:1px solid #285276;
-}
-.progress-fill{
-  width:0%;
-  height:100%;
-  background:linear-gradient(90deg,#168df0,#5bd7ff);
-  transition:width .1s linear;
-}
-.loading{text-align:center;padding:20px}
-.spinner{
-  width:48px;
-  height:48px;
-  border:5px solid #285276;
-  border-top-color:#5bd7ff;
-  border-radius:50%;
-  animation:spin .8s linear infinite;
-  margin:10px auto 20px;
-}
+h1{font-size:38px;margin:0 0 15px}h2{color:#5bd7ff;margin-top:0}
+p{color:#b9cde0;line-height:1.65}.small{font-size:13px;color:#91abc3}
+input,select{width:100%;padding:14px;margin:9px 0 17px;border:1px solid #285276;border-radius:8px;background:#06172c;color:white;font-size:16px}
+label{font-size:14px;color:#c8dced;display:block}
+.hidden{display:none!important}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.code-display{font-size:36px;font-weight:bold;letter-spacing:9px;color:#5bd7ff;text-align:center;background:#06172c;padding:20px;border-radius:10px;margin:20px 0}
+.notice{background:#102f4c;border:1px solid #285276;border-radius:9px;padding:14px;color:#c7e9ff;margin:15px 0;line-height:1.5}
+.error{color:#ff9292;margin-top:10px}.success{color:#69e6ad;margin-top:10px}
+.progress-track{width:100%;height:11px;border-radius:20px;background:#06172c;overflow:hidden;margin:22px 0 10px;border:1px solid #285276}
+.progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#168df0,#5bd7ff);transition:width .1s linear}
+.loading{text-align:center;padding:20px}.spinner{width:48px;height:48px;border:5px solid #285276;border-top-color:#5bd7ff;border-radius:50%;animation:spin .8s linear infinite;margin:10px auto 20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
-}
-.stat{
-  background:#071a30;
-  border:1px solid #1c486a;
-  padding:20px;
-  border-radius:11px;
-}
-.stat strong{
-  display:block;
-  font-size:25px;
-  color:#5bd7ff;
-  margin-top:9px;
-}
-footer{
-  text-align:center;
-  padding:30px;
-  color:#829bb4;
-  font-size:13px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.stat{background:#071a30;border:1px solid #1c486a;padding:20px;border-radius:11px}
+.stat strong{display:block;font-size:25px;color:#5bd7ff;margin-top:9px;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:#829bb4;font-size:13px}
 hr{border:0;border-top:1px solid #21415e;margin:22px 0}
-@media(max-width:600px){
-  h1{font-size:29px}
-  .panel{padding:20px}
-  header{padding:15px 4%}
-}
+@media(max-width:600px){h1{font-size:29px}.panel{padding:20px}header{padding:15px 4%}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">FUS 4.0</div>
   <nav>
@@ -170,215 +47,132 @@ hr{border:0;border-top:1px solid #21415e;margin:22px 0}
 </header>
 
 <main>
-
-  <!-- HOME -->
   <section id="homeScreen">
     <div class="panel hero">
       <h1>Welcome to FUS 4.0</h1>
       <h2>Flash USDT Sender</h2>
-      <p>
-        Explore the FUS 4.0 demonstration dashboard.
-        Create an account to access the demo features.
-      </p>
+      <p>This is a demonstration platform for exploring cryptocurrency transaction workflows.</p>
       <div class="actions" style="justify-content:center">
         <button data-action="show-create">Create an Account</button>
         <button class="secondary" data-action="show-login">Login</button>
       </div>
     </div>
-
     <div class="grid">
-      <div class="panel">
-        <h2>Simple Account Access</h2>
-        <p>Create an account and receive a four-digit access code.</p>
-      </div>
-      <div class="panel">
-        <h2>Demo Dashboard</h2>
-        <p>View your demonstration balance and transaction history.</p>
-      </div>
-      <div class="panel">
-        <h2>Easy Navigation</h2>
-        <p>Access the available demonstration features in one place.</p>
-      </div>
+      <div class="panel"><h2>Simple Account Access</h2><p>Create an account and receive a four-digit access code.</p></div>
+      <div class="panel"><h2>Account Dashboard</h2><p>View your account balance and recorded activity.</p></div>
+      <div class="panel"><h2>Transaction Workflow</h2><p>Explore asset, network, amount and recipient fields in a simulated environment.</p></div>
     </div>
   </section>
 
-  <!-- CREATE ACCOUNT -->
   <section id="createScreen" class="hidden">
     <div class="panel">
       <h2>Create Your Account</h2>
-      <p>Click the button below to create your FUS 4.0 demo account.</p>
-
+      <p>Click below to create your account. Your login code will appear when setup is complete.</p>
       <div id="createProgressArea" class="hidden">
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         <p id="progressText">Creating your account...</p>
       </div>
-
-      <button id="createButton" data-action="create-account">
-        Create Account
-      </button>
-
+      <button id="createButton" data-action="create-account">Create Account</button>
       <p id="createError" class="error"></p>
     </div>
   </section>
 
-  <!-- ACCOUNT CODE -->
   <section id="codeScreen" class="hidden">
     <div class="panel">
       <h2>Your Account Has Been Created</h2>
-      <p>Keep this four-digit account code safe. You will need it to log in again.</p>
-
+      <div class="notice"><strong>Important:</strong> Copy your login code now. You will need it to log in next time. Your dashboard will not open until you enter this code on the Login page.</div>
       <div id="accountCode" class="code-display">----</div>
-
       <div class="actions">
-        <button class="copy" data-action="copy-code">Copy Account Code</button>
-        <button data-action="continue-dashboard">Continue to Dashboard</button>
+        <button class="copy" data-action="copy-code">Copy Login Code</button>
+        <button data-action="go-to-login">Go to Login</button>
       </div>
-
-      <p id="copyMessage" class="success"></p>
+      <p id="copyMessage" class="success" aria-live="polite"></p>
     </div>
   </section>
 
-  <!-- LOGIN -->
   <section id="loginScreen" class="hidden">
     <div class="panel">
       <h2>Account Login</h2>
       <p>Enter the four-digit account code you received when creating your account.</p>
-
       <label for="loginCode">Account Code</label>
-      <input
-        id="loginCode"
-        type="text"
-        inputmode="numeric"
-        maxlength="4"
-        placeholder="Enter your 4-digit code"
-        autocomplete="off"
-      >
-
-      <div id="loginLoading" class="loading hidden">
-        <div class="spinner"></div>
-        <p>Verifying your account...</p>
-      </div>
-
-      <button id="loginButton" data-action="login">
-        Login
-      </button>
-
-      <p id="loginError" class="error"></p>
-
+      <input id="loginCode" type="text" inputmode="numeric" maxlength="4" placeholder="Enter your 4-digit code" autocomplete="off">
+      <div id="loginLoading" class="loading hidden"><div class="spinner"></div><p>Verifying your account...</p></div>
+      <button id="loginButton" data-action="login">Login</button>
+      <p id="loginError" class="error" aria-live="polite"></p>
       <hr>
       <p class="small">Don't have an account yet?</p>
       <button class="secondary" data-action="show-create">Create Account</button>
     </div>
   </section>
 
-  <!-- DASHBOARD -->
   <section id="dashboardScreen" class="hidden">
     <div class="panel">
       <h2>Welcome to Your Dashboard</h2>
-      <p>Your FUS 4.0 demonstration account is active.</p>
-
+      <p>Your account is active.</p>
       <div class="grid">
-        <div class="stat">
-          <span class="small">Account Code</span>
-          <strong id="dashboardCode">----</strong>
-        </div>
-        <div class="stat">
-          <span class="small">Demo Credits</span>
-          <strong id="dashboardCredits">0</strong>
-        </div>
-        <div class="stat">
-          <span class="small">Demo Transactions</span>
-          <strong id="dashboardTransactions">0</strong>
-        </div>
+        <div class="stat"><span class="small">Account Code</span><strong id="dashboardCode">----</strong></div>
+        <div class="stat"><span class="small">Available Credits</span><strong id="dashboardCredits">0</strong></div>
+        <div class="stat"><span class="small">Recorded Activities</span><strong id="dashboardTransactions">0</strong></div>
       </div>
     </div>
 
     <div class="panel">
-      <h2>Demo Credits</h2>
-      <p>Use this button to add demonstration credits to your local demo account. No payment is made.</p>
-      <button data-action="add-credits">Add 1,000 Demo Credits</button>
-      <p id="creditMessage" class="success"></p>
+      <h2>Credits</h2>
+      <p>Your balance starts at zero. This standalone version does not accept cryptocurrency payments or add purchased credits. A real payment-and-credit system requires a legitimate service, a secure backend, and verified payment processing.</p>
+      <div class="notice">No free credits are added. No payment has been received or verified through this page.</div>
     </div>
 
     <div class="panel">
-      <h2>Transaction Simulator</h2>
-      <p>Test the interface using a simulated transaction. This does not send cryptocurrency or create a blockchain transaction.</p>
-
+      <h2>Transaction Workflow</h2>
+      <div class="notice">Simulation only: entries made here are local interface demonstrations. They do not create, send, or confirm USDT, Bitcoin, or any other cryptocurrency.</div>
       <label for="asset">Select Asset</label>
       <select id="asset">
-        <option value="USDT">USDT – Demo</option>
-        <option value="BTC">Bitcoin – Demo</option>
+        <option value="USDT">USDT</option>
+        <option value="BTC">Bitcoin (BTC)</option>
       </select>
-
       <label for="network">Select Network</label>
       <select id="network">
-        <option value="TRON">TRON – Demo</option>
-        <option value="Ethereum">Ethereum – Demo</option>
-        <option value="Bitcoin">Bitcoin Network – Demo</option>
+        <option value="TRC20">TRC20</option>
+        <option value="ERC20">ERC20</option>
+        <option value="BNB">BNB Smart Chain</option>
       </select>
-
       <label for="amount">Amount</label>
       <input id="amount" type="number" min="0" step="any" placeholder="Enter amount">
-
-      <label for="receiver">Receiver Address (for display only)</label>
-      <input id="receiver" type="text" placeholder="Enter demonstration address">
-
-      <button data-action="simulate">Run Demo Transaction</button>
-      <p id="transactionMessage"></p>
+      <label for="receiver">Recipient Address (display only)</label>
+      <input id="receiver" type="text" placeholder="Enter a sample recipient address">
+      <button data-action="simulate">Record Simulated Activity</button>
+      <p id="transactionMessage" aria-live="polite"></p>
     </div>
 
     <div class="panel">
-      <h2>Transaction History</h2>
-      <div id="historyList">
-        <p class="small">No demonstration transactions yet.</p>
-      </div>
+      <h2>Activity History</h2>
+      <div id="historyList"><p class="small">No activity recorded.</p></div>
     </div>
-
-    <div class="panel">
-      <button class="danger" data-action="logout">Logout</button>
-    </div>
+    <div class="panel"><button class="danger" data-action="logout">Logout</button></div>
   </section>
-
 </main>
 
-<footer>
-  FUS 4.0 · Demonstration Interface · No real cryptocurrency transfers
-</footer>
+<footer>FUS 4.0 · Simulated transaction interface · No blockchain transactions are broadcast</footer>
 
 <script>
 (function(){
-
 "use strict";
 
-const STORAGE_KEY = "fus40_working_demo_account_v1";
-
+const STORAGE_KEY = "fus40_account_v2";
 let account = null;
 let newlyCreatedCode = null;
 let busy = false;
-
 const $ = id => document.getElementById(id);
 
 function loadAccount(){
   try{
     const saved = localStorage.getItem(STORAGE_KEY);
     if(!saved) return null;
-
     const parsed = JSON.parse(saved);
-
-    if(
-      !parsed ||
-      !/^\d{4}$/.test(String(parsed.code)) ||
-      !Array.isArray(parsed.history)
-    ){
-      return null;
-    }
-
+    if(!parsed || !/^\d{4}$/.test(String(parsed.code)) || !Array.isArray(parsed.history)) return null;
+    parsed.credits = Number.isFinite(Number(parsed.credits)) ? Number(parsed.credits) : 0;
     return parsed;
-  }catch(error){
-    return null;
-  }
+  }catch(error){ return null; }
 }
 
 function saveAccount(){
@@ -386,176 +180,135 @@ function saveAccount(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(account));
     return true;
   }catch(error){
-    alert("Your browser could not save the account. Please enable local storage.");
+    alert("Your browser could not save the account. Please check browser storage settings.");
     return false;
   }
 }
 
 function showScreen(screenId){
-  const screens = [
-    "homeScreen",
-    "createScreen",
-    "codeScreen",
-    "loginScreen",
-    "dashboardScreen"
-  ];
-
+  const screens = ["homeScreen","createScreen","codeScreen","loginScreen","dashboardScreen"];
   screens.forEach(id => $(id).classList.add("hidden"));
   $(screenId).classList.remove("hidden");
-
   window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showCreate(){
+  if(loadAccount()){
+    showScreen("loginScreen");
+    $("loginError").textContent = "An account already exists in this browser. Please log in.";
+    return;
+  }
+  $("createError").textContent = "";
+  $("createProgressArea").classList.add("hidden");
+  $("progressFill").style.width = "0%";
+  $("createButton").disabled = false;
+  $("createButton").textContent = "Create Account";
+  showScreen("createScreen");
 }
 
 function createAccount(){
   if(busy) return;
-
-  const existing = loadAccount();
-
-  if(existing){
-    alert("An account already exists in this browser. Please log in instead.");
+  if(loadAccount()){
     showScreen("loginScreen");
+    $("loginError").textContent = "An account already exists in this browser. Please log in.";
     return;
   }
 
   busy = true;
-
   const button = $("createButton");
   const area = $("createProgressArea");
   const fill = $("progressFill");
-  const text = $("progressText");
-
+  const progressText = $("progressText");
   button.disabled = true;
   button.textContent = "Creating Account...";
   area.classList.remove("hidden");
   fill.style.width = "0%";
-
   let progress = 0;
 
   const timer = setInterval(function(){
-    progress += 5;
+    progress += 2;
     fill.style.width = progress + "%";
-    text.textContent = "Creating your account... " + progress + "%";
-
+    progressText.textContent = "Creating your account... " + progress + "%";
     if(progress >= 100){
       clearInterval(timer);
-
-      const code = String(Math.floor(1000 + Math.random()*9000));
-
-      account = {
-        code:code,
-        credits:0,
-        history:[],
-        created:new Date().toISOString()
-      };
-
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      account = {code:code,credits:0,history:[],created:new Date().toISOString()};
       if(!saveAccount()){
         busy = false;
         button.disabled = false;
         button.textContent = "Create Account";
         return;
       }
-
       newlyCreatedCode = code;
       $("accountCode").textContent = code;
       $("copyMessage").textContent = "";
-
       button.disabled = false;
       button.textContent = "Create Account";
       busy = false;
-
       showScreen("codeScreen");
     }
   },100);
 }
 
 async function copyCode(){
-  const code = newlyCreatedCode || (account && account.code);
-
+  const saved = loadAccount();
+  const code = newlyCreatedCode || (saved && saved.code);
   if(!code){
-    $("copyMessage").textContent = "No account code available.";
+    $("copyMessage").textContent = "No account code is available.";
     return;
   }
-
   try{
     await navigator.clipboard.writeText(code);
-    $("copyMessage").textContent = "Account code copied successfully.";
+    $("copyMessage").textContent = "Login code copied successfully.";
   }catch(error){
     const temporary = document.createElement("textarea");
     temporary.value = code;
     document.body.appendChild(temporary);
     temporary.select();
-
-    try{
-      document.execCommand("copy");
-      $("copyMessage").textContent = "Account code copied.";
-    }catch(copyError){
-      $("copyMessage").textContent = "Please copy the code manually: " + code;
-    }
-
+    let copied = false;
+    try{copied = document.execCommand("copy");}catch(copyError){}
     temporary.remove();
+    $("copyMessage").textContent = copied ? "Login code copied." : "Please copy this code manually: " + code;
   }
-}
-
-function continueDashboard(){
-  account = loadAccount();
-
-  if(!account){
-    showScreen("loginScreen");
-    return;
-  }
-
-  openDashboard();
 }
 
 function login(){
   if(busy) return;
-
   const enteredCode = $("loginCode").value.trim();
   const savedAccount = loadAccount();
-
   $("loginError").textContent = "";
 
   if(!/^\d{4}$/.test(enteredCode)){
-    $("loginError").textContent = "Please enter a valid four-digit account code.";
+    $("loginError").textContent = "Enter your four-digit account code before logging in.";
+    $("loginCode").focus();
     return;
   }
-
   if(!savedAccount){
     $("loginError").textContent = "No account was found in this browser. Please create an account first.";
     return;
   }
-
   if(enteredCode !== String(savedAccount.code)){
     $("loginError").textContent = "Incorrect account code. Please try again.";
     return;
   }
 
   busy = true;
-
   $("loginButton").disabled = true;
   $("loginLoading").classList.remove("hidden");
 
   setTimeout(function(){
     account = savedAccount;
-
     $("loginLoading").classList.add("hidden");
     $("loginButton").disabled = false;
-
-    busy = false;
     $("loginCode").value = "";
-
+    busy = false;
     openDashboard();
-  },1200);
+  },4000);
 }
 
 function openDashboard(){
   if(!account) account = loadAccount();
-
-  if(!account){
-    showScreen("loginScreen");
-    return;
-  }
-
+  if(!account){showScreen("loginScreen");return;}
   refreshDashboard();
   showScreen("dashboardScreen");
 }
@@ -564,33 +317,27 @@ function refreshDashboard(){
   $("dashboardCode").textContent = account.code;
   $("dashboardCredits").textContent = Number(account.credits).toLocaleString();
   $("dashboardTransactions").textContent = account.history.length;
-
   const history = $("historyList");
+  history.replaceChildren();
 
   if(account.history.length === 0){
-    history.innerHTML = '<p class="small">No demonstration transactions yet.</p>';
+    const p = document.createElement("p");
+    p.className = "small";
+    p.textContent = "No activity recorded.";
+    history.appendChild(p);
     return;
   }
-
-  history.innerHTML = "";
 
   account.history.slice().reverse().forEach(item => {
     const row = document.createElement("div");
     row.className = "notice";
-
     const title = document.createElement("strong");
-    title.textContent = item.asset + " demo transaction";
-
+    title.textContent = item.asset + " workflow entry";
     const details = document.createElement("p");
-    details.textContent =
-      "Amount: " + item.amount +
-      " | Network: " + item.network +
-      " | Date: " + item.date;
-
+    details.textContent = "Amount: " + item.amount + " | Network: " + item.network + " | Date: " + item.date;
     const status = document.createElement("span");
     status.className = "small";
     status.textContent = "SIMULATED — NOT SENT TO BLOCKCHAIN";
-
     row.appendChild(title);
     row.appendChild(details);
     row.appendChild(status);
@@ -598,56 +345,29 @@ function refreshDashboard(){
   });
 }
 
-function addCredits(){
-  if(!account) return;
-
-  account.credits += 1000;
-
-  if(!saveAccount()) return;
-
-  refreshDashboard();
-  $("creditMessage").textContent = "1,000 demonstration credits added.";
-}
-
 function simulateTransaction(){
   if(!account) return;
-
   const asset = $("asset").value;
   const network = $("network").value;
   const amount = Number($("amount").value);
   const receiver = $("receiver").value.trim();
   const message = $("transactionMessage");
-
   message.className = "error";
 
   if(!Number.isFinite(amount) || amount <= 0){
     message.textContent = "Enter a valid amount.";
     return;
   }
-
   if(!receiver){
-    message.textContent = "Enter a demonstration receiver address.";
+    message.textContent = "Enter a recipient address for this interface test.";
     return;
   }
 
-  const entry = {
-    asset:asset,
-    network:network,
-    amount:amount,
-    date:new Date().toLocaleString(),
-    status:"SIMULATED"
-  };
-
-  account.history.push(entry);
-
+  account.history.push({asset:asset,network:network,amount:amount,date:new Date().toLocaleString(),status:"SIMULATED"});
   if(!saveAccount()) return;
-
   refreshDashboard();
-
   message.className = "success";
-  message.textContent =
-    "Demo transaction recorded. No cryptocurrency was sent and no blockchain transaction was created.";
-
+  message.textContent = "Activity recorded locally. No cryptocurrency was created or sent.";
   $("amount").value = "";
   $("receiver").value = "";
 }
@@ -656,89 +376,53 @@ function logout(){
   account = null;
   $("loginCode").value = "";
   $("loginError").textContent = "";
+  $("loginLoading").classList.add("hidden");
   showScreen("homeScreen");
-}
-
-function showCreate(){
-  const existing = loadAccount();
-
-  if(existing){
-    alert("An account already exists in this browser. Please log in.");
-    showScreen("loginScreen");
-    return;
-  }
-
-  showScreen("createScreen");
-}
-
-function showLogin(){
-  showScreen("loginScreen");
-  $("loginError").textContent = "";
 }
 
 function handleAction(action){
   switch(action){
-    case "home":
-      showScreen("homeScreen");
-      break;
-    case "show-create":
-      showCreate();
-      break;
+    case "home": showScreen("homeScreen"); break;
+    case "show-create": showCreate(); break;
     case "show-login":
-      showLogin();
+      showScreen("loginScreen");
+      $("loginError").textContent = "";
       break;
-    case "create-account":
-      createAccount();
+    case "create-account": createAccount(); break;
+    case "copy-code": copyCode(); break;
+    case "go-to-login":
+      showScreen("loginScreen");
+      $("loginError").textContent = "Enter the code you just copied to access your account.";
+      $("loginCode").focus();
       break;
-    case "copy-code":
-      copyCode();
-      break;
-    case "continue-dashboard":
-      continueDashboard();
-      break;
-    case "login":
-      login();
-      break;
-    case "add-credits":
-      addCredits();
-      break;
-    case "simulate":
-      simulateTransaction();
-      break;
-    case "logout":
-      logout();
-      break;
+    case "login": login(); break;
+    case "simulate": simulateTransaction(); break;
+    case "logout": logout(); break;
   }
 }
 
-/* One delegated click handler for every button */
 document.addEventListener("click",function(event){
   const button = event.target.closest("button[data-action]");
-
   if(!button) return;
-
   event.preventDefault();
   handleAction(button.dataset.action);
 });
 
-/* Allow Enter to submit the login code */
 $("loginCode").addEventListener("keydown",function(event){
-  if(event.key === "Enter"){
-    event.preventDefault();
-    login();
-  }
+  if(event.key === "Enter"){event.preventDefault();login();}
 });
-
-/* Only allow digits in the account-code field */
 $("loginCode").addEventListener("input",function(){
   this.value = this.value.replace(/\D/g,"").slice(0,4);
 });
+$("asset").addEventListener("change",function(){
+  const isBitcoin = this.value === "BTC";
+  $("network").innerHTML = isBitcoin
+    ? '<option value="Bitcoin">Bitcoin Network</option>'
+    : '<option value="TRC20">TRC20</option><option value="ERC20">ERC20</option><option value="BNB">BNB Smart Chain</option>';
+});
 
-/* Start at the home screen */
 showScreen("homeScreen");
-
 })();
 </script>
-
 </body>
 </html>
