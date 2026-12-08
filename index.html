@@ -1,238 +1,744 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06152b">
-<title>FUS 4.0 — Flash USDT Sender Simulator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUS 4.0 – Flash USDT Sender</title>
+
 <style>
-:root{--bg:#06152b;--p:#0b2140;--line:#1d4a72;--blue:#1597f6;--cyan:#5bd7ff;--text:#f4f8ff;--muted:#a8bdd5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#123d70 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:0 20px}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #173555}
-.shield-btn{width:43px;height:43px;display:grid;place-items:center;border:1px solid #2c638d;border-radius:13px;background:#0a2340;color:#75dcff;font-size:22px}
-.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span,h1 em{color:var(--cyan);font-style:normal}.mark{display:inline-grid;place-items:center;width:35px;height:35px;border:2px solid var(--cyan);border-radius:11px;margin-right:9px;color:var(--cyan)}
-button{font:inherit;cursor:pointer}.btn{border:1px solid transparent;border-radius:11px;padding:12px 18px;font-weight:700;color:white;background:linear-gradient(110deg,#168df0,#10b6e8)}.btn.alt{background:transparent;border-color:#2c638d}.btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{display:grid;grid-template-columns:1fr .9fr;gap:35px;align-items:center;padding:65px 0 45px}.eyebrow{display:inline-block;border:1px solid #28618c;background:#0b2b4d;color:#9ee8ff;border-radius:99px;padding:7px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
-h1{font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-1.8px;margin:20px 0}.lead{color:#bfd0e3;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.art{min-height:320px;border:1px solid #24517a;border-radius:25px;background:linear-gradient(145deg,#102d51,#071a32);display:grid;place-items:center;padding:25px}
-.phone{width:220px;padding:17px;border:1px solid #4a8fc0;border-radius:25px;background:linear-gradient(160deg,#123c68,#07172c);box-shadow:0 25px 60px #0008}.balance{font-size:27px;font-weight:800;margin:4px 0 15px}.mini{padding:10px 0;border-top:1px solid #244666;font-size:13px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 0 55px}.feature,.panel{border:1px solid #1c4265;background:#0a1e38;border-radius:17px;padding:20px}.feature h3{margin:8px 0}.feature p,.sub,.muted{color:var(--muted)}
-.foot{border-top:1px solid #173555;padding:23px 0 30px;color:#8fa8c4;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.screen{display:none;max-width:900px;margin:35px auto 55px}.screen.active{display:block}.panel{padding:clamp(22px,4vw,36px);background:linear-gradient(145deg,#0d2544,#081a31)}h2{font-size:28px;margin:10px 0}
-.notice{border:1px solid #1c6388;background:#0c3150;border-radius:11px;padding:12px;font-size:12px;color:#bfe9ff;margin:15px 0}
-.warning{border-color:#80612d;background:#342a19;color:#ffe2a5}.field{display:block;margin:16px 0}.field span{display:block;font-size:13px;color:#b9cce0;margin-bottom:7px}
-.field input,.field select{width:100%;padding:13px;background:#06172c;border:1px solid #285276;border-radius:10px;color:white}.field select option{background:#06172c}
-.row{display:flex;gap:10px;margin-top:20px}.row .btn{flex:1}.error{display:none;color:#ffc0cd;background:#351b28;border:1px solid #8e3d55;padding:10px;border-radius:9px;margin-top:12px}
-.dashhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.balancecard{background:linear-gradient(115deg,#087fd2,#103c75);padding:22px;border-radius:15px;margin:18px 0}.balancecard strong{display:block;font-size:34px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.package{border:1px solid #285276;background:#091d36;border-radius:13px;padding:15px;margin:9px 0}.package strong{font-size:20px}.package p{margin:4px 0;color:var(--muted)}
-.asset{display:flex;align-items:center;gap:12px;border:1px solid #1e4263;background:#091d36;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer}.asset:hover,.package:hover{border-color:var(--cyan)}
-.coin{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-weight:800}.btc{background:#f7931a}.eth{background:#647eea}.usdt{background:#22a981}.bnb{background:#e8ae21;color:#172338}
-.detail{flex:1}.detail small{display:block;color:#8da8c4}.status{border:1px solid #285276;border-radius:10px;padding:12px;margin-top:12px;color:#c7d8e9;background:#071a30}.status.error-status{border-color:#8e3d55;background:#351b28;color:#ffc0cd}
-.receive-address{word-break:break-all;background:#06172c;border:1px solid #285276;border-radius:10px;padding:14px;color:#bfe9ff;font-family:ui-monospace,monospace;margin:12px 0}
-.table{width:100%;border-collapse:collapse;margin-top:12px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid #244666;font-size:13px}.table th{color:#9ee8ff}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:42px 0 30px}.features,.grid2{grid-template-columns:1fr}.nav{height:68px}.row{flex-direction:column}}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#06152b;
+  color:#eef7ff;
+}
+header{
+  background:#081d38;
+  border-bottom:1px solid #17466a;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  color:#5bd7ff;
+  letter-spacing:1px;
+}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 18px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#168df0;
+  color:white;
+}
+button:hover{background:#0874ce}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#153653}
+.secondary:hover{background:#204d70}
+.copy{background:#087e9f}
+.danger{background:#9d3344}
+main{
+  width:92%;
+  max-width:1050px;
+  margin:35px auto;
+}
+.panel{
+  background:#0b2340;
+  border:1px solid #17466a;
+  border-radius:15px;
+  padding:28px;
+  margin-bottom:22px;
+  box-shadow:0 8px 28px #0003;
+}
+.hero{text-align:center;padding:55px 25px}
+h1{font-size:38px;margin:0 0 15px}
+h2{color:#5bd7ff;margin-top:0}
+p{color:#b9cde0;line-height:1.65}
+.small{font-size:13px;color:#91abc3}
+input,select{
+  width:100%;
+  padding:14px;
+  margin:9px 0 17px;
+  border:1px solid #285276;
+  border-radius:8px;
+  background:#06172c;
+  color:white;
+  font-size:16px;
+}
+label{font-size:14px;color:#c8dced}
+.hidden{display:none!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.code-display{
+  font-size:36px;
+  font-weight:bold;
+  letter-spacing:9px;
+  color:#5bd7ff;
+  text-align:center;
+  background:#06172c;
+  padding:20px;
+  border-radius:10px;
+  margin:20px 0;
+}
+.notice{
+  background:#102f4c;
+  border:1px solid #285276;
+  border-radius:9px;
+  padding:14px;
+  color:#c7e9ff;
+  margin:15px 0;
+  line-height:1.5;
+}
+.error{color:#ff9292;margin-top:10px}
+.success{color:#69e6ad;margin-top:10px}
+.progress-track{
+  width:100%;
+  height:11px;
+  border-radius:20px;
+  background:#06172c;
+  overflow:hidden;
+  margin:22px 0 10px;
+  border:1px solid #285276;
+}
+.progress-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#168df0,#5bd7ff);
+  transition:width .1s linear;
+}
+.loading{text-align:center;padding:20px}
+.spinner{
+  width:48px;
+  height:48px;
+  border:5px solid #285276;
+  border-top-color:#5bd7ff;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:10px auto 20px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.stat{
+  background:#071a30;
+  border:1px solid #1c486a;
+  padding:20px;
+  border-radius:11px;
+}
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:#5bd7ff;
+  margin-top:9px;
+}
+footer{
+  text-align:center;
+  padding:30px;
+  color:#829bb4;
+  font-size:13px;
+}
+hr{border:0;border-top:1px solid #21415e;margin:22px 0}
+@media(max-width:600px){
+  h1{font-size:29px}
+  .panel{padding:20px}
+  header{padding:15px 4%}
+}
 </style>
 </head>
+
 <body>
-<header class="wrap nav">
-  <div class="brand"><span class="mark">⬡</span>FUS <span>4.0</span></div>
-  <button class="shield-btn" aria-label="Account sign in" title="Account sign in" onclick="showScreen('login')">♢</button>
+
+<header>
+  <div class="logo">FUS 4.0</div>
+  <nav>
+    <button class="secondary" data-action="home">Home</button>
+    <button class="secondary" data-action="show-create">Create Account</button>
+    <button data-action="show-login">Login</button>
+  </nav>
 </header>
+
 <main>
-<section id="home" class="wrap">
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Flash USDT Sender · Simulator</div>
-      <h1>Explore crypto.<br><em>Understand every step.</em></h1>
-      <p class="lead">A clean, modern demonstration of a credit-based crypto transaction workflow. Explore asset selection, network choices, credit estimates and simulated sending without creating or transferring cryptocurrency.</p>
-      <div class="actions"><button class="btn" onclick="showScreen('signup')">Create an account</button><button class="btn alt" onclick="showScreen('login')">Log in</button></div>
-      <p class="muted">USDT · Bitcoin · TRC20 · ERC20 · BNB · BTC network</p>
+
+  <!-- HOME -->
+  <section id="homeScreen">
+    <div class="panel hero">
+      <h1>Welcome to FUS 4.0</h1>
+      <h2>Flash USDT Sender</h2>
+      <p>
+        Explore the FUS 4.0 demonstration dashboard.
+        Create an account to access the demo features.
+      </p>
+      <div class="actions" style="justify-content:center">
+        <button data-action="show-create">Create an Account</button>
+        <button class="secondary" data-action="show-login">Login</button>
+      </div>
     </div>
-    <div class="art"><div class="phone">
-      <small class="muted">FUS 4.0 DEMO ACCOUNT</small><div class="balance" id="heroCredits">0 credits</div>
-      <div class="mini">₮ USDT <span style="float:right">TRC20 / ERC20 / BNB</span></div>
-      <div class="mini">₿ Bitcoin <span style="float:right">BTC</span></div>
-      <div class="mini">◇ Credit workflow <span style="float:right">Demo</span></div>
-      <div class="mini">↗ Simulated send <span style="float:right">No blockchain</span></div>
-    </div></div>
-  </div>
-  <div class="features">
-    <article class="feature"><div>◇</div><h3>Credit-based workflow</h3><p>See how demo credits are calculated against a selected demonstration amount.</p></article>
-    <article class="feature"><div>◈</div><h3>Multiple network choices</h3><p>Explore USDT network options and the Bitcoin network selection.</p></article>
-    <article class="feature"><div>⌁</div><h3>Transparent simulation</h3><p>No tokens are minted, no wallet is funded and no blockchain transaction is broadcast.</p></article>
-  </div>
-</section>
 
-<section id="signup" class="screen wrap"><div class="panel">
-  <div class="eyebrow">New demo account</div><h2>Create your FUS account</h2>
-  <p class="sub">A demo login code and password will be generated for this browser. This is local demonstration access, not secure production authentication.</p>
-  <label class="field"><span>Email address (optional)</span><input id="signupEmail" type="email" placeholder="you@example.com"></label>
-  <div class="notice">Your demo credentials will be shown once after account creation. Save them if you want to sign in again on this same browser.</div>
-  <div id="signupError" class="error">Could not create the demo account. Please try again.</div>
-  <div class="row"><button class="btn alt" onclick="goHome()">Return</button><button class="btn" onclick="createAccount()">Create account</button></div>
-</div></section>
-
-<section id="credentials" class="screen wrap"><div class="panel">
-  <div class="eyebrow">Account created</div><h2>Your demo login details</h2>
-  <p class="sub">Keep these details. They are stored in this browser only.</p>
-  <div class="grid2"><div class="status"><small>LOGIN CODE</small><div class="balance" id="newCode">---</div></div><div class="status"><small>4-DIGIT PASSWORD</small><div class="balance" id="newPassword">----</div></div></div>
-  <div class="notice">Demo credentials are not a substitute for secure account authentication. Do not use real or sensitive passwords here.</div>
-  <button class="btn" onclick="showScreen('dashboard')">Continue to dashboard</button>
-</div></section>
-
-<section id="login" class="screen wrap"><div class="panel">
-  <div class="eyebrow">Demo account access</div><h2>Welcome back</h2>
-  <p class="sub">Enter the login code and four-digit password saved when you created your demo account.</p>
-  <label class="field"><span>3-digit login code</span><input id="loginCode" inputmode="numeric" maxlength="3" placeholder="000"></label>
-  <label class="field"><span>4-digit password</span><input id="loginPassword" inputmode="numeric" maxlength="4" type="password" placeholder="0000"></label>
-  <div id="loginError" class="error">Those demo credentials do not match an account saved in this browser.</div>
-  <div class="row"><button class="btn alt" onclick="goHome()">Return home</button><button class="btn" onclick="loginAccount()">Log in</button></div>
-  <p class="muted">No account on this browser? <a href="#" style="color:#5bd7ff" onclick="showScreen('signup');return false">Create one</a>.</p>
-</div></section>
-
-<section id="dashboard" class="screen wrap"><div class="panel">
-  <div class="dashhead"><div><div class="eyebrow">FUS 4.0 dashboard</div><h2>Your account overview</h2><p class="sub" id="accountLabel">Demo account</p></div><button class="btn alt" onclick="logout()">Log out</button></div>
-  <div class="balancecard"><small>AVAILABLE DEMO CREDITS</small><strong id="creditBalance">0</strong><small>Credits are stored locally in this browser</small></div>
-  <div class="notice warning"><b>Simulation only:</b> credits shown here have no monetary value. This site does not accept payments, create real USDT/Bitcoin, or send funds to wallets. Do not send cryptocurrency to addresses for a credit purchase through this demo.</div>
-  <div class="grid2">
-    <div class="feature"><h3>Buy demo credits</h3><p>Select a package to add test credits to this browser account. No payment is taken.</p><button class="btn" onclick="showScreen('credits')">View credit packages</button></div>
-    <div class="feature"><h3>Create &amp; send demo transaction</h3><p>Choose an asset, network, amount and receiver address to preview a simulated transaction.</p><button class="btn" onclick="showScreen('create')">Open FUS 4.0 tool</button></div>
-  </div>
-  <h3>Recent demo activity</h3><div id="historyArea" class="status">No demo activity yet.</div>
-</div></section>
-
-<section id="credits" class="screen wrap"><div class="panel">
-  <div class="eyebrow">Credit packages</div><h2>Buy demo credits</h2><p class="sub">The following package scale is illustrative. Selecting a package adds demo credits only; it does not charge a payment method or confirm a cryptocurrency payment.</p>
-  <div class="grid2">
-    <div>
-      <div class="package"><strong>$15 · 150 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(150,15)">Select package</button></div>
-      <div class="package"><strong>$30 · 300 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(300,30)">Select package</button></div>
-      <div class="package"><strong>$45 · 450 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(450,45)">Select package</button></div>
-      <div class="package"><strong>$75 · 750 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(750,75)">Select package</button></div>
-      <div class="package"><strong>$150 · 1,500 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(1500,150)">Select package</button></div>
+    <div class="grid">
+      <div class="panel">
+        <h2>Simple Account Access</h2>
+        <p>Create an account and receive a four-digit access code.</p>
+      </div>
+      <div class="panel">
+        <h2>Demo Dashboard</h2>
+        <p>View your demonstration balance and transaction history.</p>
+      </div>
+      <div class="panel">
+        <h2>Easy Navigation</h2>
+        <p>Access the available demonstration features in one place.</p>
+      </div>
     </div>
-    <div>
-      <div class="package"><strong>$300 · 3,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(3000,300)">Select package</button></div>
-      <div class="package"><strong>$500 · 5,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(5000,500)">Select package</button></div>
-      <div class="package"><strong>$1,000 · 10,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(10000,1000)">Select package</button></div>
-      <div class="package"><strong>$2,500 · 25,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(25000,2500)">Select package</button></div>
-      <div class="package"><strong>$5,000 · 50,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(50000,5000)">Select package</button></div>
-    </div>
-  </div>
-  <div id="creditStatus" class="status">Current balance: <b id="packageBalance">0</b> credits</div>
-  <div class="row"><button class="btn alt" onclick="showScreen('dashboard')">Back to dashboard</button></div>
-</div></section>
+  </section>
 
-<section id="create" class="screen wrap"><div class="panel">
-  <div class="eyebrow">FUS 4.0 transaction simulator</div><h2>Create &amp; send flash demo</h2>
-  <p class="sub">Select the asset and network, enter a demonstration amount and receiver address, then preview the simulated result.</p>
-  <div class="balancecard"><small>YOUR AVAILABLE DEMO CREDITS</small><strong id="toolBalance">0</strong></div>
-  <label class="field"><span>Choose asset</span><select id="assetType" onchange="updateNetworks();calculateCredits()"><option value="USDT">Flash USDT (demo)</option><option value="BTC">Flash Bitcoin (demo)</option></select></label>
-  <label class="field"><span>Choose network</span><select id="network" onchange="calculateCredits()"><option value="TRC20">TRC20</option><option value="ERC20">ERC20</option><option value="BNB">BNB Smart Chain</option></select></label>
-  <label class="field"><span>Amount to simulate</span><input id="amount" type="number" min="1" step="any" placeholder="Enter amount" oninput="calculateCredits()"></label>
-  <div class="status" id="costStatus">Estimated demo credits required: 0</div>
-  <label class="field"><span>Receiver wallet address (demo input only)</span><input id="receiver" autocomplete="off" placeholder="Enter receiver wallet address"></label>
-  <div class="notice warning">No real cryptocurrency is created or sent. The receiver address is not contacted, verified or used on a blockchain.</div>
-  <div id="createError" class="error"></div>
-  <div class="row"><button class="btn alt" onclick="showScreen('dashboard')">Back</button><button class="btn" onclick="simulateSend()">Create &amp; send demo</button></div>
-  <div id="simulationResult"></div>
-</div></section>
+  <!-- CREATE ACCOUNT -->
+  <section id="createScreen" class="hidden">
+    <div class="panel">
+      <h2>Create Your Account</h2>
+      <p>Click the button below to create your FUS 4.0 demo account.</p>
+
+      <div id="createProgressArea" class="hidden">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressText">Creating your account...</p>
+      </div>
+
+      <button id="createButton" data-action="create-account">
+        Create Account
+      </button>
+
+      <p id="createError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- ACCOUNT CODE -->
+  <section id="codeScreen" class="hidden">
+    <div class="panel">
+      <h2>Your Account Has Been Created</h2>
+      <p>Keep this four-digit account code safe. You will need it to log in again.</p>
+
+      <div id="accountCode" class="code-display">----</div>
+
+      <div class="actions">
+        <button class="copy" data-action="copy-code">Copy Account Code</button>
+        <button data-action="continue-dashboard">Continue to Dashboard</button>
+      </div>
+
+      <p id="copyMessage" class="success"></p>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="loginScreen" class="hidden">
+    <div class="panel">
+      <h2>Account Login</h2>
+      <p>Enter the four-digit account code you received when creating your account.</p>
+
+      <label for="loginCode">Account Code</label>
+      <input
+        id="loginCode"
+        type="text"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="Enter your 4-digit code"
+        autocomplete="off"
+      >
+
+      <div id="loginLoading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Verifying your account...</p>
+      </div>
+
+      <button id="loginButton" data-action="login">
+        Login
+      </button>
+
+      <p id="loginError" class="error"></p>
+
+      <hr>
+      <p class="small">Don't have an account yet?</p>
+      <button class="secondary" data-action="show-create">Create Account</button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardScreen" class="hidden">
+    <div class="panel">
+      <h2>Welcome to Your Dashboard</h2>
+      <p>Your FUS 4.0 demonstration account is active.</p>
+
+      <div class="grid">
+        <div class="stat">
+          <span class="small">Account Code</span>
+          <strong id="dashboardCode">----</strong>
+        </div>
+        <div class="stat">
+          <span class="small">Demo Credits</span>
+          <strong id="dashboardCredits">0</strong>
+        </div>
+        <div class="stat">
+          <span class="small">Demo Transactions</span>
+          <strong id="dashboardTransactions">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Demo Credits</h2>
+      <p>Use this button to add demonstration credits to your local demo account. No payment is made.</p>
+      <button data-action="add-credits">Add 1,000 Demo Credits</button>
+      <p id="creditMessage" class="success"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Transaction Simulator</h2>
+      <p>Test the interface using a simulated transaction. This does not send cryptocurrency or create a blockchain transaction.</p>
+
+      <label for="asset">Select Asset</label>
+      <select id="asset">
+        <option value="USDT">USDT – Demo</option>
+        <option value="BTC">Bitcoin – Demo</option>
+      </select>
+
+      <label for="network">Select Network</label>
+      <select id="network">
+        <option value="TRON">TRON – Demo</option>
+        <option value="Ethereum">Ethereum – Demo</option>
+        <option value="Bitcoin">Bitcoin Network – Demo</option>
+      </select>
+
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" min="0" step="any" placeholder="Enter amount">
+
+      <label for="receiver">Receiver Address (for display only)</label>
+      <input id="receiver" type="text" placeholder="Enter demonstration address">
+
+      <button data-action="simulate">Run Demo Transaction</button>
+      <p id="transactionMessage"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Transaction History</h2>
+      <div id="historyList">
+        <p class="small">No demonstration transactions yet.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <button class="danger" data-action="logout">Logout</button>
+    </div>
+  </section>
+
 </main>
-<footer class="wrap foot"><span>© <span id="year"></span> FUS 4.0 · Demonstration interface</span><span>Simulation only · No real tokens or transfers</span></footer>
+
+<footer>
+  FUS 4.0 · Demonstration Interface · No real cryptocurrency transfers
+</footer>
 
 <script>
-const STORAGE_KEY='fus40_demo_account_v1';
-let account=null;
-let currentRequired=0;
-document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
 
-function readAccount(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')}catch(e){return null}}
-function saveAccount(){if(account)localStorage.setItem(STORAGE_KEY,JSON.stringify(account))}
-function showScreen(id){
-  document.getElementById('home').style.display='none';
-  document.querySelectorAll('.screen').forEach(el=>el.style.display='none');
-  const target=document.getElementById(id);if(target)target.style.display='block';
-  window.scrollTo(0,0);
-  if(id==='dashboard')refreshDashboard();
-  if(id==='credits')refreshCreditPage();
-  if(id==='create')refreshTool();
-}
-function goHome(){document.querySelectorAll('.screen').forEach(el=>el.style.display='none');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function createAccount(){
-  const email=document.getElementById('signupEmail').value.trim();
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showError('signupError','Enter a valid email address, or leave it blank.');return}
-  const code=String(Math.floor(100+Math.random()*900));
-  const password=String(Math.floor(1000+Math.random()*9000));
-  account={email,code,password,credits:0,history:[],created:new Date().toISOString()};
-  saveAccount();
-  document.getElementById('newCode').textContent=code;
-  document.getElementById('newPassword').textContent=password;
-  document.getElementById('signupError').style.display='none';
-  document.getElementById('heroCredits').textContent='0 credits';
-  showScreen('credentials');
-}
-function loginAccount(){
-  const saved=readAccount();
-  const code=document.getElementById('loginCode').value.trim();
-  const password=document.getElementById('loginPassword').value.trim();
-  if(!saved||code!==saved.code||password!==saved.password){document.getElementById('loginError').style.display='block';return}
-  account=saved;document.getElementById('loginError').style.display='none';showScreen('dashboard');
-}
-function logout(){account=null;document.getElementById('loginPassword').value='';goHome()}
-function requireAccount(){if(!account)account=readAccount();if(!account){showScreen('signup');return false}return true}
-function addCredits(credits,packageUsd){
-  if(!requireAccount())return;
-  account.credits=(Number(account.credits)||0)+credits;
-  account.history.unshift({type:'Demo credits added',detail:credits+' credits · $'+packageUsd+' package example',date:new Date().toLocaleString()});
-  saveAccount();refreshCreditPage();refreshDashboard();
-  document.getElementById('creditStatus').innerHTML='Demo credits added: <b>'+credits.toLocaleString()+'</b>. New balance: <b>'+account.credits.toLocaleString()+'</b>. No payment was made.';
-}
-function refreshDashboard(){
-  if(!requireAccount())return;
-  document.getElementById('accountLabel').textContent=account.email||'Local demo account';
-  document.getElementById('creditBalance').textContent=(Number(account.credits)||0).toLocaleString();
-  document.getElementById('heroCredits').textContent=(Number(account.credits)||0).toLocaleString()+' credits';
-  const history=account.history||[];
-  document.getElementById('historyArea').innerHTML=history.length?'<table class="table"><thead><tr><th>Activity</th><th>Details</th><th>Date</th></tr></thead><tbody>'+history.slice(0,8).map(x=>'<tr><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.detail)+'</td><td>'+escapeHtml(x.date)+'</td></tr>').join('')+'</tbody></table>':'No demo activity yet.';
-}
-function refreshCreditPage(){if(!requireAccount())return;document.getElementById('packageBalance').textContent=Number(account.credits||0).toLocaleString()}
-function refreshTool(){if(!requireAccount())return;document.getElementById('toolBalance').textContent=Number(account.credits||0).toLocaleString();updateNetworks();calculateCredits()}
-function updateNetworks(){
-  const asset=document.getElementById('assetType').value;
-  const network=document.getElementById('network');
-  network.innerHTML=asset==='BTC'?'<option value="BTC">Bitcoin network (BTC)</option>':'<option value="TRC20">TRC20</option><option value="ERC20">ERC20</option><option value="BNB">BNB Smart Chain</option>';
-}
-function calculateCredits(){
-  const asset=document.getElementById('assetType').value;
-  const amount=Number(document.getElementById('amount').value);
-  // Demo conversion: 150 credits per $1,000 simulated USDT or equivalent BTC display unit.
-  currentRequired=Number.isFinite(amount)&&amount>0?Math.ceil(amount*0.15):0;
-  document.getElementById('costStatus').textContent='Estimated demo credits required: '+currentRequired.toLocaleString()+' credits'+(asset==='BTC'?' (illustrative BTC amount scale)':'');
-}
-function simulateSend(){
-  if(!requireAccount())return;
-  const asset=document.getElementById('assetType').value;
-  const network=document.getElementById('network').value;
-  const amount=Number(document.getElementById('amount').value);
-  const receiver=document.getElementById('receiver').value.trim();
-  const error=document.getElementById('createError');
-  const result=document.getElementById('simulationResult');
-  result.innerHTML='';error.style.display='none';
-  if(!Number.isFinite(amount)||amount<=0){showError('createError','Enter an amount greater than zero.');return}
-  if(!receiver){showError('createError','Enter a receiver address for this demonstration.');return}
-  calculateCredits();
-  if(currentRequired>Number(account.credits||0)){
-    error.style.display='block';error.textContent='Insufficient demo credits. You need '+currentRequired.toLocaleString()+' credits, but your balance is '+Number(account.credits||0).toLocaleString()+'.';
-    result.innerHTML='<p><button class="btn" onclick="showScreen(\\'credits\\')">Go to demo credit packages</button></p>';return;
+"use strict";
+
+const STORAGE_KEY = "fus40_working_demo_account_v1";
+
+let account = null;
+let newlyCreatedCode = null;
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+function loadAccount(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return null;
+
+    const parsed = JSON.parse(saved);
+
+    if(
+      !parsed ||
+      !/^\d{4}$/.test(String(parsed.code)) ||
+      !Array.isArray(parsed.history)
+    ){
+      return null;
+    }
+
+    return parsed;
+  }catch(error){
+    return null;
   }
-  account.credits-=currentRequired;
-  account.history.unshift({type:'Simulated send',detail:amount+' '+asset+' · '+network+' · '+currentRequired+' demo credits used · no blockchain transfer',date:new Date().toLocaleString()});
-  saveAccount();refreshDashboard();document.getElementById('toolBalance').textContent=account.credits.toLocaleString();
-  result.innerHTML='<div class="status"><b>Demo transaction simulated.</b><p>'+escapeHtml(amount+' '+asset+' on '+network)+' was recorded in this browser demonstration.</p><p>Credits used: '+currentRequired.toLocaleString()+'</p><p>Remaining demo credits: '+account.credits.toLocaleString()+'</p><p><b>No cryptocurrency was created or sent.</b></p></div>';
 }
-function showError(id,message){const el=document.getElementById(id);el.textContent=message;el.style.display='block'}
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.addEventListener('DOMContentLoaded',()=>{const saved=readAccount();if(saved){document.getElementById('heroCredits').textContent=(saved.credits||0).toLocaleString()+' credits'}});
+
+function saveAccount(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(account));
+    return true;
+  }catch(error){
+    alert("Your browser could not save the account. Please enable local storage.");
+    return false;
+  }
+}
+
+function showScreen(screenId){
+  const screens = [
+    "homeScreen",
+    "createScreen",
+    "codeScreen",
+    "loginScreen",
+    "dashboardScreen"
+  ];
+
+  screens.forEach(id => $(id).classList.add("hidden"));
+  $(screenId).classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function createAccount(){
+  if(busy) return;
+
+  const existing = loadAccount();
+
+  if(existing){
+    alert("An account already exists in this browser. Please log in instead.");
+    showScreen("loginScreen");
+    return;
+  }
+
+  busy = true;
+
+  const button = $("createButton");
+  const area = $("createProgressArea");
+  const fill = $("progressFill");
+  const text = $("progressText");
+
+  button.disabled = true;
+  button.textContent = "Creating Account...";
+  area.classList.remove("hidden");
+  fill.style.width = "0%";
+
+  let progress = 0;
+
+  const timer = setInterval(function(){
+    progress += 5;
+    fill.style.width = progress + "%";
+    text.textContent = "Creating your account... " + progress + "%";
+
+    if(progress >= 100){
+      clearInterval(timer);
+
+      const code = String(Math.floor(1000 + Math.random()*9000));
+
+      account = {
+        code:code,
+        credits:0,
+        history:[],
+        created:new Date().toISOString()
+      };
+
+      if(!saveAccount()){
+        busy = false;
+        button.disabled = false;
+        button.textContent = "Create Account";
+        return;
+      }
+
+      newlyCreatedCode = code;
+      $("accountCode").textContent = code;
+      $("copyMessage").textContent = "";
+
+      button.disabled = false;
+      button.textContent = "Create Account";
+      busy = false;
+
+      showScreen("codeScreen");
+    }
+  },100);
+}
+
+async function copyCode(){
+  const code = newlyCreatedCode || (account && account.code);
+
+  if(!code){
+    $("copyMessage").textContent = "No account code available.";
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(code);
+    $("copyMessage").textContent = "Account code copied successfully.";
+  }catch(error){
+    const temporary = document.createElement("textarea");
+    temporary.value = code;
+    document.body.appendChild(temporary);
+    temporary.select();
+
+    try{
+      document.execCommand("copy");
+      $("copyMessage").textContent = "Account code copied.";
+    }catch(copyError){
+      $("copyMessage").textContent = "Please copy the code manually: " + code;
+    }
+
+    temporary.remove();
+  }
+}
+
+function continueDashboard(){
+  account = loadAccount();
+
+  if(!account){
+    showScreen("loginScreen");
+    return;
+  }
+
+  openDashboard();
+}
+
+function login(){
+  if(busy) return;
+
+  const enteredCode = $("loginCode").value.trim();
+  const savedAccount = loadAccount();
+
+  $("loginError").textContent = "";
+
+  if(!/^\d{4}$/.test(enteredCode)){
+    $("loginError").textContent = "Please enter a valid four-digit account code.";
+    return;
+  }
+
+  if(!savedAccount){
+    $("loginError").textContent = "No account was found in this browser. Please create an account first.";
+    return;
+  }
+
+  if(enteredCode !== String(savedAccount.code)){
+    $("loginError").textContent = "Incorrect account code. Please try again.";
+    return;
+  }
+
+  busy = true;
+
+  $("loginButton").disabled = true;
+  $("loginLoading").classList.remove("hidden");
+
+  setTimeout(function(){
+    account = savedAccount;
+
+    $("loginLoading").classList.add("hidden");
+    $("loginButton").disabled = false;
+
+    busy = false;
+    $("loginCode").value = "";
+
+    openDashboard();
+  },1200);
+}
+
+function openDashboard(){
+  if(!account) account = loadAccount();
+
+  if(!account){
+    showScreen("loginScreen");
+    return;
+  }
+
+  refreshDashboard();
+  showScreen("dashboardScreen");
+}
+
+function refreshDashboard(){
+  $("dashboardCode").textContent = account.code;
+  $("dashboardCredits").textContent = Number(account.credits).toLocaleString();
+  $("dashboardTransactions").textContent = account.history.length;
+
+  const history = $("historyList");
+
+  if(account.history.length === 0){
+    history.innerHTML = '<p class="small">No demonstration transactions yet.</p>';
+    return;
+  }
+
+  history.innerHTML = "";
+
+  account.history.slice().reverse().forEach(item => {
+    const row = document.createElement("div");
+    row.className = "notice";
+
+    const title = document.createElement("strong");
+    title.textContent = item.asset + " demo transaction";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Amount: " + item.amount +
+      " | Network: " + item.network +
+      " | Date: " + item.date;
+
+    const status = document.createElement("span");
+    status.className = "small";
+    status.textContent = "SIMULATED — NOT SENT TO BLOCKCHAIN";
+
+    row.appendChild(title);
+    row.appendChild(details);
+    row.appendChild(status);
+    history.appendChild(row);
+  });
+}
+
+function addCredits(){
+  if(!account) return;
+
+  account.credits += 1000;
+
+  if(!saveAccount()) return;
+
+  refreshDashboard();
+  $("creditMessage").textContent = "1,000 demonstration credits added.";
+}
+
+function simulateTransaction(){
+  if(!account) return;
+
+  const asset = $("asset").value;
+  const network = $("network").value;
+  const amount = Number($("amount").value);
+  const receiver = $("receiver").value.trim();
+  const message = $("transactionMessage");
+
+  message.className = "error";
+
+  if(!Number.isFinite(amount) || amount <= 0){
+    message.textContent = "Enter a valid amount.";
+    return;
+  }
+
+  if(!receiver){
+    message.textContent = "Enter a demonstration receiver address.";
+    return;
+  }
+
+  const entry = {
+    asset:asset,
+    network:network,
+    amount:amount,
+    date:new Date().toLocaleString(),
+    status:"SIMULATED"
+  };
+
+  account.history.push(entry);
+
+  if(!saveAccount()) return;
+
+  refreshDashboard();
+
+  message.className = "success";
+  message.textContent =
+    "Demo transaction recorded. No cryptocurrency was sent and no blockchain transaction was created.";
+
+  $("amount").value = "";
+  $("receiver").value = "";
+}
+
+function logout(){
+  account = null;
+  $("loginCode").value = "";
+  $("loginError").textContent = "";
+  showScreen("homeScreen");
+}
+
+function showCreate(){
+  const existing = loadAccount();
+
+  if(existing){
+    alert("An account already exists in this browser. Please log in.");
+    showScreen("loginScreen");
+    return;
+  }
+
+  showScreen("createScreen");
+}
+
+function showLogin(){
+  showScreen("loginScreen");
+  $("loginError").textContent = "";
+}
+
+function handleAction(action){
+  switch(action){
+    case "home":
+      showScreen("homeScreen");
+      break;
+    case "show-create":
+      showCreate();
+      break;
+    case "show-login":
+      showLogin();
+      break;
+    case "create-account":
+      createAccount();
+      break;
+    case "copy-code":
+      copyCode();
+      break;
+    case "continue-dashboard":
+      continueDashboard();
+      break;
+    case "login":
+      login();
+      break;
+    case "add-credits":
+      addCredits();
+      break;
+    case "simulate":
+      simulateTransaction();
+      break;
+    case "logout":
+      logout();
+      break;
+  }
+}
+
+/* One delegated click handler for every button */
+document.addEventListener("click",function(event){
+  const button = event.target.closest("button[data-action]");
+
+  if(!button) return;
+
+  event.preventDefault();
+  handleAction(button.dataset.action);
+});
+
+/* Allow Enter to submit the login code */
+$("loginCode").addEventListener("keydown",function(event){
+  if(event.key === "Enter"){
+    event.preventDefault();
+    login();
+  }
+});
+
+/* Only allow digits in the account-code field */
+$("loginCode").addEventListener("input",function(){
+  this.value = this.value.replace(/\D/g,"").slice(0,4);
+});
+
+/* Start at the home screen */
+showScreen("homeScreen");
+
+})();
 </script>
+
 </body>
 </html>
