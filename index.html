@@ -1,33 +1,238 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06152b"><title>Vaultora — Smart-Contract Wallet</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06152b">
+<title>FUS 4.0 — Flash USDT Sender Simulator</title>
 <style>
-:root{--bg:#06152b;--p:#0b2140;--line:#1d4a72;--blue:#1597f6;--cyan:#5bd7ff;--text:#f4f8ff;--muted:#a8bdd5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#123d70 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:0 20px}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #173555}.shield-btn{width:43px;height:43px;display:grid;place-items:center;border:1px solid #2c638d;border-radius:13px;background:#0a2340;color:#75dcff;font-size:22px}.shield-btn:hover{background:#12385d}.asset{cursor:pointer;transition:border-color .15s,transform .15s}.asset:hover{border-color:#5bd7ff;transform:translateY(-1px)}.wallet-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.modal-backdrop{position:fixed;inset:0;background:#020916c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(100%,480px);border:1px solid #2c638d;border-radius:18px;background:linear-gradient(145deg,#0d2544,#06152b);padding:24px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.icon-btn{border:1px solid #2c638d;border-radius:9px;background:transparent;color:white;padding:6px 11px}.action-choice{display:flex;gap:10px;margin:18px 0}.action-choice .btn{flex:1}.receive-address{word-break:break-all;background:#06172c;border:1px solid #285276;border-radius:10px;padding:14px;color:#bfe9ff;font-family:ui-monospace,monospace;margin:12px 0}.status{border:1px solid #285276;border-radius:10px;padding:12px;margin-top:12px;color:#c7d8e9;background:#071a30}.status.error-status{border-color:#8e3d55;background:#351b28;color:#ffc0cd}.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span,h1 em{color:var(--cyan);font-style:normal}.mark{display:inline-grid;place-items:center;width:35px;height:35px;border:2px solid var(--cyan);border-radius:11px;margin-right:9px;color:var(--cyan)}button{font:inherit;cursor:pointer}.btn{border:1px solid transparent;border-radius:11px;padding:12px 18px;font-weight:700;color:white;background:linear-gradient(110deg,#168df0,#10b6e8)}.btn.alt{background:transparent;border-color:#2c638d}.hero{display:grid;grid-template-columns:1fr .9fr;gap:35px;align-items:center;padding:65px 0 45px}.eyebrow{display:inline-block;border:1px solid #28618c;background:#0b2b4d;color:#9ee8ff;border-radius:99px;padding:7px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}h1{font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-1.8px;margin:20px 0}.lead{color:#bfd0e3;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.art{min-height:320px;border:1px solid #24517a;border-radius:25px;background:linear-gradient(145deg,#102d51,#071a32);display:grid;place-items:center;padding:25px}.phone{width:220px;padding:17px;border:1px solid #4a8fc0;border-radius:25px;background:linear-gradient(160deg,#123c68,#07172c);box-shadow:0 25px 60px #0008}.balance{font-size:27px;font-weight:800;margin:4px 0 15px}.mini{padding:10px 0;border-top:1px solid #244666;font-size:13px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 0 55px}.feature,.panel{border:1px solid #1c4265;background:#0a1e38;border-radius:17px;padding:20px}.feature h3{margin:8px 0}.feature p,.sub,.muted{color:var(--muted)}.foot{border-top:1px solid #173555;padding:23px 0 30px;color:#8fa8c4;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.screen{display:none;max-width:760px;margin:35px auto 55px}.screen.active{display:block}.panel{padding:clamp(22px,4vw,36px);background:linear-gradient(145deg,#0d2544,#081a31)}h2{font-size:28px;margin:10px 0}.terms{border:1px solid #28557a;border-radius:13px;padding:17px;background:#071a30;color:#c7d8e9}.terms li{margin:8px 0}.field{display:block;margin:16px 0}.field span{display:block;font-size:13px;color:#b9cce0;margin-bottom:7px}.field input{width:100%;padding:13px;background:#06172c;border:1px solid #285276;border-radius:10px;color:white}.check{display:flex;gap:10px;margin:16px 0;color:#c7d8e9;font-size:13px}.row{display:flex;gap:10px;margin-top:20px}.row .btn{flex:1}.notice{border:1px solid #1c6388;background:#0c3150;border-radius:11px;padding:12px;font-size:12px;color:#bfe9ff;margin:15px 0}.error{display:none;color:#ffc0cd;background:#351b28;border:1px solid #8e3d55;padding:10px;border-radius:9px;margin-top:12px}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.balancecard{background:linear-gradient(115deg,#087fd2,#103c75);padding:22px;border-radius:15px;margin:18px 0}.balancecard strong{display:block;font-size:34px}.asset{display:flex;align-items:center;gap:12px;border:1px solid #1e4263;background:#091d36;border-radius:12px;padding:13px;margin:8px 0}.coin{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-weight:800}.btc{background:#f7931a}.eth{background:#647eea}.usdt{background:#22a981}.trx{background:#e84142}.bnb{background:#e8ae21;color:#172338}.usdc{background:#2775ca}.detail{flex:1}.detail small{display:block;color:#8da8c4}.address{text-align:right;color:#a5c0db;font-size:12px}@media(max-width:760px){.hero{grid-template-columns:1fr;padding:42px 0 30px}.features{grid-template-columns:1fr}.nav{height:68px}.row{flex-direction:column}.address{max-width:45%;overflow-wrap:anywhere}}
-</style></head><body>
-<header class="wrap nav"><div class="brand"><span class="mark">⬡</span>VAULT<span>ORA</span></div><button class="shield-btn" aria-label="Account sign in" title="Account sign in" onclick="screen('login')">♢</button></header>
-<main><section id="home" class="wrap"><div class="hero"><div><div class="eyebrow">Smart-contract wallet access</div><h1>Your assets.<br><em>Your agreements.</em></h1><p class="lead">A clean, modern crypto-wallet experience designed to make agreement terms easier to review before a transaction begins.</p><div class="actions"><button class="btn" onclick="screen('code')">Create smart-contract wallet</button></div><p class="muted">BTC · ETH · USDT · TRX · BNB · USDC</p></div><div class="art"><div class="phone"><small class="muted">PORTFOLIO OVERVIEW</small><div class="balance">$0.00</div><div class="mini">🟠 Bitcoin <span style="float:right">BTC</span></div><div class="mini">🔷 Ethereum <span style="float:right">ETH</span></div><div class="mini">🟢 Tether <span style="float:right">USDT</span></div><div class="mini">🔴 TRON <span style="float:right">TRX</span></div><div class="mini">🟡 BNB <span style="float:right">BNB</span></div><div class="mini">🔵 USD Coin <span style="float:right">USDC</span></div></div></div></div><div class="features"><article class="feature"><div>◇</div><h3>Agreement-first flow</h3><p>Review the stated terms and choose whether to continue before moving to the next step.</p></article><article class="feature"><div>◈</div><h3>Six assets in one view</h3><p>BTC, ETH, USDT, TRX, BNB and USDC in one clear dashboard.</p></article><article class="feature"><div>⌁</div><h3>Transparent by design</h3><p>Wallet access requires valid authorization and a separately verified blockchain integration.</p></article></div></section>
-<section id="agreement" class="screen wrap"><div class="panel"><div class="eyebrow">Access code accepted</div><h2>Review the agreement</h2><p class="sub">Read the proposed terms. You may decline and return.</p><div class="terms"><h3>Interest obligations and contractual review</h3><p>For transactions covered by a separately signed agreement, the interest rate, payment schedule, and remedies must be specified in that agreement.</p><ul><li>The proposed terms may specify monthly interest of 5% if expressly agreed in the final written contract.</li><li>If interest remains unpaid for three consecutive months, the matter may be referred for appeal and review.</li><li>Only sanctions or remedies expressly stated in the agreement and permitted by law may apply.</li></ul><strong>No automatic restriction of funds is represented by this website interface.</strong> This website interface does not itself create or enforce a blockchain smart contract.</div><label class="check"><input type="checkbox" id="agree"> I have read and understand the terms and that this is a demonstration only.</label><div class="row"><button class="btn alt" onclick="home()">Decline / Return</button><button class="btn" onclick="agree()">I Agree & Continue</button></div><div id="aerr" class="error">Please confirm you have read the terms to continue.</div></div></section>
-<section id="code" class="screen wrap"><div class="panel"><div class="eyebrow">Prototype access</div><h2>Enter smart-contract access code</h2><p class="sub">Enter the access code provided to you. The current prototype code is <b>0000</b>; production validation must be performed securely on a server.</p><label class="field"><span>Smart-contract access code</span><input id="codeval" placeholder="Enter code" autocomplete="off"></label><div id="cerr" class="error">Invalid demo code. Please try again.</div><div class="row"><button class="btn alt" onclick="screen('agreement')">Back</button><button class="btn" onclick="verify()">Verify code</button></div></div></section>
-<section id="signup" class="screen wrap"><div class="panel"><div class="eyebrow">Account details</div><h2>Create your account</h2><p class="sub">This HTML-only version does not transmit account details or save accounts to a server.</p><label class="field"><span>Email address</span><input id="email" type="email" placeholder="you@example.com"></label><label class="field"><span>Password</span><input id="pass" type="password" placeholder="Choose a demo password" autocomplete="new-password"></label><div class="notice">Do not use a real password on this prototype. Production accounts require secure server-side authentication.</div><div id="serr" class="error">Enter a valid email and a demo password of at least 8 characters.</div><div class="row"><button class="btn alt" onclick="screen('code')">Back</button><button class="btn" onclick="createDemo()">Create wallet</button></div></div></section>
-<section id="login" class="screen wrap"><div class="panel"><div class="eyebrow">Demo access</div><h2>Welcome back</h2><p class="sub">Account sign-in requires a configured secure authentication service; this file alone does not provide persistent accounts.</p><label class="field"><span>Email address</span><input id="lemail" type="email" placeholder="you@example.com"></label><label class="field"><span>Demo password</span><input id="lpass" type="password" placeholder="Enter demo password"></label><div id="lerr" class="error">Invalid demo login details, or no demo profile exists in this browser session.</div><div class="row"><button class="btn alt" onclick="home()">Return home</button><button class="btn" onclick="loginDemo()">Log in</button></div></div></section>
-<section id="dashboard" class="screen wrap"><div class="panel"><div class="dashhead"><div><div class="eyebrow">Wallet dashboard</div><h2>Your Vaultora wallet overview</h2><p class="sub">Your multi-currency wallet overview</p></div><button class="btn alt" onclick="logout()">Log out</button></div><div class="notice" style="border-color:#80612d;background:#342a19;color:#ffe2a5"><b>Wallet connection not configured:</b> this interface does not hold assets or connect to a blockchain. Do not send funds to the sample identifiers shown here.</div><div class="balancecard"><small>PORTFOLIO OVERVIEW</small><strong>$0.00</strong><small>Balances are not live</small></div><h3>Your assets</h3><div id="assets"></div><p class="muted">Select an asset to open its Receive and Send actions. The identifiers shown in this file are examples only, not valid receiving addresses. Real transfers require a verified wallet backend and blockchain integration.</p></div></section></main>
-<div id="assetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeAssetModal()"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalSymbol">BTC</div><h2 id="modalTitle">Bitcoin</h2><p class="sub" id="modalSubtitle">Choose a wallet action</p></div><button class="icon-btn" onclick="closeAssetModal()" aria-label="Close">✕</button></div><div id="actionPicker" class="action-choice"><button class="btn" onclick="showReceive()">Receive</button><button class="btn alt" onclick="showSend()">Send</button></div><div id="actionContent"></div></div></div>
-<footer class="wrap foot"><span>© <span id="year"></span> Vaultora · Wallet interface</span><span>Review all terms · Example identifiers only</span></footer>
+:root{--bg:#06152b;--p:#0b2140;--line:#1d4a72;--blue:#1597f6;--cyan:#5bd7ff;--text:#f4f8ff;--muted:#a8bdd5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#123d70 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #173555}
+.shield-btn{width:43px;height:43px;display:grid;place-items:center;border:1px solid #2c638d;border-radius:13px;background:#0a2340;color:#75dcff;font-size:22px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span,h1 em{color:var(--cyan);font-style:normal}.mark{display:inline-grid;place-items:center;width:35px;height:35px;border:2px solid var(--cyan);border-radius:11px;margin-right:9px;color:var(--cyan)}
+button{font:inherit;cursor:pointer}.btn{border:1px solid transparent;border-radius:11px;padding:12px 18px;font-weight:700;color:white;background:linear-gradient(110deg,#168df0,#10b6e8)}.btn.alt{background:transparent;border-color:#2c638d}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1fr .9fr;gap:35px;align-items:center;padding:65px 0 45px}.eyebrow{display:inline-block;border:1px solid #28618c;background:#0b2b4d;color:#9ee8ff;border-radius:99px;padding:7px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-1.8px;margin:20px 0}.lead{color:#bfd0e3;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.art{min-height:320px;border:1px solid #24517a;border-radius:25px;background:linear-gradient(145deg,#102d51,#071a32);display:grid;place-items:center;padding:25px}
+.phone{width:220px;padding:17px;border:1px solid #4a8fc0;border-radius:25px;background:linear-gradient(160deg,#123c68,#07172c);box-shadow:0 25px 60px #0008}.balance{font-size:27px;font-weight:800;margin:4px 0 15px}.mini{padding:10px 0;border-top:1px solid #244666;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 0 55px}.feature,.panel{border:1px solid #1c4265;background:#0a1e38;border-radius:17px;padding:20px}.feature h3{margin:8px 0}.feature p,.sub,.muted{color:var(--muted)}
+.foot{border-top:1px solid #173555;padding:23px 0 30px;color:#8fa8c4;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.screen{display:none;max-width:900px;margin:35px auto 55px}.screen.active{display:block}.panel{padding:clamp(22px,4vw,36px);background:linear-gradient(145deg,#0d2544,#081a31)}h2{font-size:28px;margin:10px 0}
+.notice{border:1px solid #1c6388;background:#0c3150;border-radius:11px;padding:12px;font-size:12px;color:#bfe9ff;margin:15px 0}
+.warning{border-color:#80612d;background:#342a19;color:#ffe2a5}.field{display:block;margin:16px 0}.field span{display:block;font-size:13px;color:#b9cce0;margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px;background:#06172c;border:1px solid #285276;border-radius:10px;color:white}.field select option{background:#06172c}
+.row{display:flex;gap:10px;margin-top:20px}.row .btn{flex:1}.error{display:none;color:#ffc0cd;background:#351b28;border:1px solid #8e3d55;padding:10px;border-radius:9px;margin-top:12px}
+.dashhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.balancecard{background:linear-gradient(115deg,#087fd2,#103c75);padding:22px;border-radius:15px;margin:18px 0}.balancecard strong{display:block;font-size:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.package{border:1px solid #285276;background:#091d36;border-radius:13px;padding:15px;margin:9px 0}.package strong{font-size:20px}.package p{margin:4px 0;color:var(--muted)}
+.asset{display:flex;align-items:center;gap:12px;border:1px solid #1e4263;background:#091d36;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer}.asset:hover,.package:hover{border-color:var(--cyan)}
+.coin{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-weight:800}.btc{background:#f7931a}.eth{background:#647eea}.usdt{background:#22a981}.bnb{background:#e8ae21;color:#172338}
+.detail{flex:1}.detail small{display:block;color:#8da8c4}.status{border:1px solid #285276;border-radius:10px;padding:12px;margin-top:12px;color:#c7d8e9;background:#071a30}.status.error-status{border-color:#8e3d55;background:#351b28;color:#ffc0cd}
+.receive-address{word-break:break-all;background:#06172c;border:1px solid #285276;border-radius:10px;padding:14px;color:#bfe9ff;font-family:ui-monospace,monospace;margin:12px 0}
+.table{width:100%;border-collapse:collapse;margin-top:12px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid #244666;font-size:13px}.table th{color:#9ee8ff}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:42px 0 30px}.features,.grid2{grid-template-columns:1fr}.nav{height:68px}.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <div class="brand"><span class="mark">⬡</span>FUS <span>4.0</span></div>
+  <button class="shield-btn" aria-label="Account sign in" title="Account sign in" onclick="showScreen('login')">♢</button>
+</header>
+<main>
+<section id="home" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Flash USDT Sender · Simulator</div>
+      <h1>Explore crypto.<br><em>Understand every step.</em></h1>
+      <p class="lead">A clean, modern demonstration of a credit-based crypto transaction workflow. Explore asset selection, network choices, credit estimates and simulated sending without creating or transferring cryptocurrency.</p>
+      <div class="actions"><button class="btn" onclick="showScreen('signup')">Create an account</button><button class="btn alt" onclick="showScreen('login')">Log in</button></div>
+      <p class="muted">USDT · Bitcoin · TRC20 · ERC20 · BNB · BTC network</p>
+    </div>
+    <div class="art"><div class="phone">
+      <small class="muted">FUS 4.0 DEMO ACCOUNT</small><div class="balance" id="heroCredits">0 credits</div>
+      <div class="mini">₮ USDT <span style="float:right">TRC20 / ERC20 / BNB</span></div>
+      <div class="mini">₿ Bitcoin <span style="float:right">BTC</span></div>
+      <div class="mini">◇ Credit workflow <span style="float:right">Demo</span></div>
+      <div class="mini">↗ Simulated send <span style="float:right">No blockchain</span></div>
+    </div></div>
+  </div>
+  <div class="features">
+    <article class="feature"><div>◇</div><h3>Credit-based workflow</h3><p>See how demo credits are calculated against a selected demonstration amount.</p></article>
+    <article class="feature"><div>◈</div><h3>Multiple network choices</h3><p>Explore USDT network options and the Bitcoin network selection.</p></article>
+    <article class="feature"><div>⌁</div><h3>Transparent simulation</h3><p>No tokens are minted, no wallet is funded and no blockchain transaction is broadcast.</p></article>
+  </div>
+</section>
+
+<section id="signup" class="screen wrap"><div class="panel">
+  <div class="eyebrow">New demo account</div><h2>Create your FUS account</h2>
+  <p class="sub">A demo login code and password will be generated for this browser. This is local demonstration access, not secure production authentication.</p>
+  <label class="field"><span>Email address (optional)</span><input id="signupEmail" type="email" placeholder="you@example.com"></label>
+  <div class="notice">Your demo credentials will be shown once after account creation. Save them if you want to sign in again on this same browser.</div>
+  <div id="signupError" class="error">Could not create the demo account. Please try again.</div>
+  <div class="row"><button class="btn alt" onclick="goHome()">Return</button><button class="btn" onclick="createAccount()">Create account</button></div>
+</div></section>
+
+<section id="credentials" class="screen wrap"><div class="panel">
+  <div class="eyebrow">Account created</div><h2>Your demo login details</h2>
+  <p class="sub">Keep these details. They are stored in this browser only.</p>
+  <div class="grid2"><div class="status"><small>LOGIN CODE</small><div class="balance" id="newCode">---</div></div><div class="status"><small>4-DIGIT PASSWORD</small><div class="balance" id="newPassword">----</div></div></div>
+  <div class="notice">Demo credentials are not a substitute for secure account authentication. Do not use real or sensitive passwords here.</div>
+  <button class="btn" onclick="showScreen('dashboard')">Continue to dashboard</button>
+</div></section>
+
+<section id="login" class="screen wrap"><div class="panel">
+  <div class="eyebrow">Demo account access</div><h2>Welcome back</h2>
+  <p class="sub">Enter the login code and four-digit password saved when you created your demo account.</p>
+  <label class="field"><span>3-digit login code</span><input id="loginCode" inputmode="numeric" maxlength="3" placeholder="000"></label>
+  <label class="field"><span>4-digit password</span><input id="loginPassword" inputmode="numeric" maxlength="4" type="password" placeholder="0000"></label>
+  <div id="loginError" class="error">Those demo credentials do not match an account saved in this browser.</div>
+  <div class="row"><button class="btn alt" onclick="goHome()">Return home</button><button class="btn" onclick="loginAccount()">Log in</button></div>
+  <p class="muted">No account on this browser? <a href="#" style="color:#5bd7ff" onclick="showScreen('signup');return false">Create one</a>.</p>
+</div></section>
+
+<section id="dashboard" class="screen wrap"><div class="panel">
+  <div class="dashhead"><div><div class="eyebrow">FUS 4.0 dashboard</div><h2>Your account overview</h2><p class="sub" id="accountLabel">Demo account</p></div><button class="btn alt" onclick="logout()">Log out</button></div>
+  <div class="balancecard"><small>AVAILABLE DEMO CREDITS</small><strong id="creditBalance">0</strong><small>Credits are stored locally in this browser</small></div>
+  <div class="notice warning"><b>Simulation only:</b> credits shown here have no monetary value. This site does not accept payments, create real USDT/Bitcoin, or send funds to wallets. Do not send cryptocurrency to addresses for a credit purchase through this demo.</div>
+  <div class="grid2">
+    <div class="feature"><h3>Buy demo credits</h3><p>Select a package to add test credits to this browser account. No payment is taken.</p><button class="btn" onclick="showScreen('credits')">View credit packages</button></div>
+    <div class="feature"><h3>Create &amp; send demo transaction</h3><p>Choose an asset, network, amount and receiver address to preview a simulated transaction.</p><button class="btn" onclick="showScreen('create')">Open FUS 4.0 tool</button></div>
+  </div>
+  <h3>Recent demo activity</h3><div id="historyArea" class="status">No demo activity yet.</div>
+</div></section>
+
+<section id="credits" class="screen wrap"><div class="panel">
+  <div class="eyebrow">Credit packages</div><h2>Buy demo credits</h2><p class="sub">The following package scale is illustrative. Selecting a package adds demo credits only; it does not charge a payment method or confirm a cryptocurrency payment.</p>
+  <div class="grid2">
+    <div>
+      <div class="package"><strong>$15 · 150 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(150,15)">Select package</button></div>
+      <div class="package"><strong>$30 · 300 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(300,30)">Select package</button></div>
+      <div class="package"><strong>$45 · 450 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(450,45)">Select package</button></div>
+      <div class="package"><strong>$75 · 750 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(750,75)">Select package</button></div>
+      <div class="package"><strong>$150 · 1,500 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(1500,150)">Select package</button></div>
+    </div>
+    <div>
+      <div class="package"><strong>$300 · 3,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(3000,300)">Select package</button></div>
+      <div class="package"><strong>$500 · 5,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(5000,500)">Select package</button></div>
+      <div class="package"><strong>$1,000 · 10,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(10000,1000)">Select package</button></div>
+      <div class="package"><strong>$2,500 · 25,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(25000,2500)">Select package</button></div>
+      <div class="package"><strong>$5,000 · 50,000 credits</strong><p>Demo package</p><button class="btn" onclick="addCredits(50000,5000)">Select package</button></div>
+    </div>
+  </div>
+  <div id="creditStatus" class="status">Current balance: <b id="packageBalance">0</b> credits</div>
+  <div class="row"><button class="btn alt" onclick="showScreen('dashboard')">Back to dashboard</button></div>
+</div></section>
+
+<section id="create" class="screen wrap"><div class="panel">
+  <div class="eyebrow">FUS 4.0 transaction simulator</div><h2>Create &amp; send flash demo</h2>
+  <p class="sub">Select the asset and network, enter a demonstration amount and receiver address, then preview the simulated result.</p>
+  <div class="balancecard"><small>YOUR AVAILABLE DEMO CREDITS</small><strong id="toolBalance">0</strong></div>
+  <label class="field"><span>Choose asset</span><select id="assetType" onchange="updateNetworks();calculateCredits()"><option value="USDT">Flash USDT (demo)</option><option value="BTC">Flash Bitcoin (demo)</option></select></label>
+  <label class="field"><span>Choose network</span><select id="network" onchange="calculateCredits()"><option value="TRC20">TRC20</option><option value="ERC20">ERC20</option><option value="BNB">BNB Smart Chain</option></select></label>
+  <label class="field"><span>Amount to simulate</span><input id="amount" type="number" min="1" step="any" placeholder="Enter amount" oninput="calculateCredits()"></label>
+  <div class="status" id="costStatus">Estimated demo credits required: 0</div>
+  <label class="field"><span>Receiver wallet address (demo input only)</span><input id="receiver" autocomplete="off" placeholder="Enter receiver wallet address"></label>
+  <div class="notice warning">No real cryptocurrency is created or sent. The receiver address is not contacted, verified or used on a blockchain.</div>
+  <div id="createError" class="error"></div>
+  <div class="row"><button class="btn alt" onclick="showScreen('dashboard')">Back</button><button class="btn" onclick="simulateSend()">Create &amp; send demo</button></div>
+  <div id="simulationResult"></div>
+</div></section>
+</main>
+<footer class="wrap foot"><span>© <span id="year"></span> FUS 4.0 · Demonstration interface</span><span>Simulation only · No real tokens or transfers</span></footer>
+
 <script>
-let profile=null;let selectedAsset=null;document.getElementById('year').textContent=new Date().getFullYear();
-const assets=[['Bitcoin','BTC','₿','btc','BTC111'],['Ethereum','ETH','◆','eth','ETH111'],['Tether','USDT','₮','usdt','USDT111'],['TRON','TRX','▲','trx','TRX111'],['BNB','BNB','◆','bnb','BNB111'],['USD Coin','USDC','$','usdc','USDC111']];
-document.getElementById('assets').innerHTML=assets.map((a,i)=>`<button type="button" class="asset" style="width:100%;text-align:left;color:inherit;font:inherit" onclick="openAsset(${i})" aria-label="Open ${a[0]} wallet actions"><div class="coin ${a[3]}">${a[2]}</div><div class="detail"><b>${a[0]} (${a[1]})</b><small>Balance: 0.00 ${a[1]}</small></div><div class="address"><b>Open wallet</b><small>Receive · Send</small></div></button>`).join('');
-function screen(id){document.getElementById('home').style.display='none';document.querySelectorAll('.screen').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
-function home(){document.querySelectorAll('.screen').forEach(x=>x.style.display='none');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function agree(){if(!document.getElementById('agree').checked){document.getElementById('aerr').style.display='block';return}document.getElementById('aerr').style.display='none';screen('signup')}
-function verify(){if(document.getElementById('codeval').value.trim()!=='0000'){document.getElementById('cerr').style.display='block';return}document.getElementById('cerr').style.display='none';screen('agreement')}
-function createDemo(){let e=document.getElementById('email').value.trim().toLowerCase(),p=document.getElementById('pass').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||p.length<8){document.getElementById('serr').style.display='block';return}document.getElementById('serr').style.display='none';profile={email:e,password:p};document.getElementById('pass').value='';document.getElementById('lemail').value=e;screen('dashboard')}
-function loginDemo(){if(!profile||document.getElementById('lemail').value.trim().toLowerCase()!==profile.email||document.getElementById('lpass').value!==profile.password){document.getElementById('lerr').style.display='block';return}document.getElementById('lerr').style.display='none';screen('dashboard')}
-function logout(){profile=null;document.getElementById('pass').value='';document.getElementById('lpass').value='';closeAssetModal();home()}
-function openAsset(i){selectedAsset=assets[i];document.getElementById('modalSymbol').textContent=selectedAsset[1];document.getElementById('modalTitle').textContent=selectedAsset[0];document.getElementById('modalSubtitle').textContent='Choose an action for '+selectedAsset[1];document.getElementById('actionPicker').style.display='flex';document.getElementById('actionContent').innerHTML='';document.getElementById('assetModal').classList.add('open')}
-function closeAssetModal(){document.getElementById('assetModal').classList.remove('open')}
-function showReceive(){if(!selectedAsset)return;document.getElementById('actionPicker').style.display='none';document.getElementById('modalSubtitle').textContent='Receive '+selectedAsset[1];document.getElementById('actionContent').innerHTML=`<div class="status error-status"><b>Receiving is not enabled.</b> This website has no verified blockchain address for ${selectedAsset[1]}. Do not send funds to the sample identifier below.</div><p class="sub">Sample identifier (not a real address)</p><div class="receive-address">${selectedAsset[4]}</div><button class="btn alt" onclick="backToActions()">Back to actions</button>`}
-function showSend(){if(!selectedAsset)return;document.getElementById('actionPicker').style.display='none';document.getElementById('modalSubtitle').textContent='Send '+selectedAsset[1];document.getElementById('actionContent').innerHTML=`<label class="field"><span>Recipient ${selectedAsset[1]} address</span><input id="recipientAddress" placeholder="Enter recipient address" autocomplete="off"></label><label class="field"><span>Amount (${selectedAsset[1]})</span><input id="sendAmount" type="number" min="0" step="any" placeholder="0.00"></label><div id="sendStatus" class="status">Available balance: 0.00 ${selectedAsset[1]}</div><div class="row"><button class="btn alt" onclick="backToActions()">Back</button><button class="btn" onclick="submitSend()">Send</button></div>`}
-function submitSend(){const address=document.getElementById('recipientAddress').value.trim();const amount=document.getElementById('sendAmount').value;const status=document.getElementById('sendStatus');if(!address){status.className='status error-status';status.textContent='Enter a recipient address.';return}if(!amount||Number(amount)<=0){status.className='status error-status';status.textContent='Enter an amount greater than zero.';return}status.className='status error-status';status.textContent='No balance available to send. Your available balance is 0.00 '+selectedAsset[1]+'. No transaction has been sent.'}
-function backToActions(){if(!selectedAsset)return;document.getElementById('modalSubtitle').textContent='Choose an action for '+selectedAsset[1];document.getElementById('actionPicker').style.display='flex';document.getElementById('actionContent').innerHTML=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssetModal()});
-</script></body></html>
+const STORAGE_KEY='fus40_demo_account_v1';
+let account=null;
+let currentRequired=0;
+document.getElementById('year').textContent=new Date().getFullYear();
+
+function readAccount(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')}catch(e){return null}}
+function saveAccount(){if(account)localStorage.setItem(STORAGE_KEY,JSON.stringify(account))}
+function showScreen(id){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.screen').forEach(el=>el.style.display='none');
+  const target=document.getElementById(id);if(target)target.style.display='block';
+  window.scrollTo(0,0);
+  if(id==='dashboard')refreshDashboard();
+  if(id==='credits')refreshCreditPage();
+  if(id==='create')refreshTool();
+}
+function goHome(){document.querySelectorAll('.screen').forEach(el=>el.style.display='none');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function createAccount(){
+  const email=document.getElementById('signupEmail').value.trim();
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showError('signupError','Enter a valid email address, or leave it blank.');return}
+  const code=String(Math.floor(100+Math.random()*900));
+  const password=String(Math.floor(1000+Math.random()*9000));
+  account={email,code,password,credits:0,history:[],created:new Date().toISOString()};
+  saveAccount();
+  document.getElementById('newCode').textContent=code;
+  document.getElementById('newPassword').textContent=password;
+  document.getElementById('signupError').style.display='none';
+  document.getElementById('heroCredits').textContent='0 credits';
+  showScreen('credentials');
+}
+function loginAccount(){
+  const saved=readAccount();
+  const code=document.getElementById('loginCode').value.trim();
+  const password=document.getElementById('loginPassword').value.trim();
+  if(!saved||code!==saved.code||password!==saved.password){document.getElementById('loginError').style.display='block';return}
+  account=saved;document.getElementById('loginError').style.display='none';showScreen('dashboard');
+}
+function logout(){account=null;document.getElementById('loginPassword').value='';goHome()}
+function requireAccount(){if(!account)account=readAccount();if(!account){showScreen('signup');return false}return true}
+function addCredits(credits,packageUsd){
+  if(!requireAccount())return;
+  account.credits=(Number(account.credits)||0)+credits;
+  account.history.unshift({type:'Demo credits added',detail:credits+' credits · $'+packageUsd+' package example',date:new Date().toLocaleString()});
+  saveAccount();refreshCreditPage();refreshDashboard();
+  document.getElementById('creditStatus').innerHTML='Demo credits added: <b>'+credits.toLocaleString()+'</b>. New balance: <b>'+account.credits.toLocaleString()+'</b>. No payment was made.';
+}
+function refreshDashboard(){
+  if(!requireAccount())return;
+  document.getElementById('accountLabel').textContent=account.email||'Local demo account';
+  document.getElementById('creditBalance').textContent=(Number(account.credits)||0).toLocaleString();
+  document.getElementById('heroCredits').textContent=(Number(account.credits)||0).toLocaleString()+' credits';
+  const history=account.history||[];
+  document.getElementById('historyArea').innerHTML=history.length?'<table class="table"><thead><tr><th>Activity</th><th>Details</th><th>Date</th></tr></thead><tbody>'+history.slice(0,8).map(x=>'<tr><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.detail)+'</td><td>'+escapeHtml(x.date)+'</td></tr>').join('')+'</tbody></table>':'No demo activity yet.';
+}
+function refreshCreditPage(){if(!requireAccount())return;document.getElementById('packageBalance').textContent=Number(account.credits||0).toLocaleString()}
+function refreshTool(){if(!requireAccount())return;document.getElementById('toolBalance').textContent=Number(account.credits||0).toLocaleString();updateNetworks();calculateCredits()}
+function updateNetworks(){
+  const asset=document.getElementById('assetType').value;
+  const network=document.getElementById('network');
+  network.innerHTML=asset==='BTC'?'<option value="BTC">Bitcoin network (BTC)</option>':'<option value="TRC20">TRC20</option><option value="ERC20">ERC20</option><option value="BNB">BNB Smart Chain</option>';
+}
+function calculateCredits(){
+  const asset=document.getElementById('assetType').value;
+  const amount=Number(document.getElementById('amount').value);
+  // Demo conversion: 150 credits per $1,000 simulated USDT or equivalent BTC display unit.
+  currentRequired=Number.isFinite(amount)&&amount>0?Math.ceil(amount*0.15):0;
+  document.getElementById('costStatus').textContent='Estimated demo credits required: '+currentRequired.toLocaleString()+' credits'+(asset==='BTC'?' (illustrative BTC amount scale)':'');
+}
+function simulateSend(){
+  if(!requireAccount())return;
+  const asset=document.getElementById('assetType').value;
+  const network=document.getElementById('network').value;
+  const amount=Number(document.getElementById('amount').value);
+  const receiver=document.getElementById('receiver').value.trim();
+  const error=document.getElementById('createError');
+  const result=document.getElementById('simulationResult');
+  result.innerHTML='';error.style.display='none';
+  if(!Number.isFinite(amount)||amount<=0){showError('createError','Enter an amount greater than zero.');return}
+  if(!receiver){showError('createError','Enter a receiver address for this demonstration.');return}
+  calculateCredits();
+  if(currentRequired>Number(account.credits||0)){
+    error.style.display='block';error.textContent='Insufficient demo credits. You need '+currentRequired.toLocaleString()+' credits, but your balance is '+Number(account.credits||0).toLocaleString()+'.';
+    result.innerHTML='<p><button class="btn" onclick="showScreen(\\'credits\\')">Go to demo credit packages</button></p>';return;
+  }
+  account.credits-=currentRequired;
+  account.history.unshift({type:'Simulated send',detail:amount+' '+asset+' · '+network+' · '+currentRequired+' demo credits used · no blockchain transfer',date:new Date().toLocaleString()});
+  saveAccount();refreshDashboard();document.getElementById('toolBalance').textContent=account.credits.toLocaleString();
+  result.innerHTML='<div class="status"><b>Demo transaction simulated.</b><p>'+escapeHtml(amount+' '+asset+' on '+network)+' was recorded in this browser demonstration.</p><p>Credits used: '+currentRequired.toLocaleString()+'</p><p>Remaining demo credits: '+account.credits.toLocaleString()+'</p><p><b>No cryptocurrency was created or sent.</b></p></div>';
+}
+function showError(id,message){const el=document.getElementById(id);el.textContent=message;el.style.display='block'}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.addEventListener('DOMContentLoaded',()=>{const saved=readAccount();if(saved){document.getElementById('heroCredits').textContent=(saved.credits||0).toLocaleString()+' credits'}});
+</script>
+</body>
+</html>
