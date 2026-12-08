@@ -34,6 +34,8 @@ input,select{width:100%;padding:13px;margin:8px 0 12px;background:#06172c;color:
 .small{font-size:13px;color:#91abc3}
 .success{color:#69e6ad}
 .error{color:#ff9292}
+.contact-button{display:inline-block;background:#168df0;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
+.contact-button:hover{background:#0874ce}
 footer{text-align:center;padding:25px;color:#829bb4;font-size:13px}
 @media(max-width:600px){h1{font-size:28px}.panel{padding:18px}}
 </style>
@@ -126,7 +128,10 @@ footer{text-align:center;padding:25px;color:#829bb4;font-size:13px}
 
  <div class="panel">
   <h2>Payment Selection</h2>
-  <div class="result"><span>Selected Package</span><strong id="packageSelected">None</strong></div>
+  <div class="result">
+   <span>Selected Package</span>
+   <strong id="packageSelected">None</strong>
+  </div>
 
   <label>Payment Currency</label>
   <select id="currency" onchange="paymentNetworks()">
@@ -140,11 +145,13 @@ footer{text-align:center;padding:25px;color:#829bb4;font-size:13px}
   <select id="paymentNetwork"></select>
 
   <div class="notice">
-   This version provides a local purchase test. It does not collect cryptocurrency payments or verify deposits.
+   Contact the administrator to request credit assistance.
   </div>
 
   <button onclick="testPurchase()">Add Selected Test Credits</button>
-  <p id="purchaseMessage"></p>
+
+  <div id="purchaseMessage"></div>
+
   <button class="secondary" onclick="show('dashboard')">Back to Dashboard</button>
  </div>
 </section>
@@ -188,6 +195,7 @@ footer{text-align:center;padding:25px;color:#829bb4;font-size:13px}
 </section>
 
 </main>
+
 <footer>FUS 4.0 · Local transaction-preview interface</footer>
 
 <script>
@@ -196,59 +204,95 @@ let user=null;
 let chosen=null;
 
 function load(){
- try{return JSON.parse(localStorage.getItem(KEY));}
- catch(e){return null;}
+ try{
+  return JSON.parse(localStorage.getItem(KEY));
+ }catch(e){
+  return null;
+ }
 }
+
 function save(){
  localStorage.setItem(KEY,JSON.stringify(user));
 }
+
 function show(id){
  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
  window.scrollTo(0,0);
+
  if(id==="dashboard")refresh();
  if(id==="buy")paymentNetworks();
  if(id==="tool")assetNetworks();
 }
+
 function createAccount(){
  let old=load();
+
  if(old){
   user=old;
   document.getElementById("createMessage").textContent="An account already exists in this browser. Go to login.";
   return;
  }
+
  let pin=String(Math.floor(1000+Math.random()*9000));
- user={id:String(Math.floor(100+Math.random()*900)),pin,credits:0,history:[]};
+
+ user={
+  id:String(Math.floor(100+Math.random()*900)),
+  pin,
+  credits:0,
+  history:[]
+ };
+
  save();
+
  document.getElementById("newPin").textContent=pin;
  document.getElementById("newAccount").classList.remove("hidden");
  document.getElementById("createMessage").textContent="Account created successfully.";
 }
+
 function login(){
  let pin=document.getElementById("pin").value.replace(/\D/g,"");
+
  if(pin.length!==4){
   document.getElementById("loginMessage").textContent="Enter four digits.";
   return;
  }
+
  user=load();
+
  if(!user){
-  user={id:String(Math.floor(100+Math.random()*900)),pin,credits:0,history:[]};
+  user={
+   id:String(Math.floor(100+Math.random()*900)),
+   pin,
+   credits:0,
+   history:[]
+  };
   save();
  }
+
  user.lastLoginPin=pin;
  save();
+
  document.getElementById("loginMessage").textContent="";
  show("dashboard");
 }
+
 function refresh(){
  if(!user)user=load();
  if(!user)return;
+
  document.getElementById("accountID").textContent=user.id;
  document.getElementById("balance").textContent=Number(user.credits).toLocaleString();
  document.getElementById("activityCount").textContent=user.history.length;
+
  let h=document.getElementById("history");
  h.innerHTML="";
- if(!user.history.length){h.textContent="No activity yet.";return;}
+
+ if(!user.history.length){
+  h.textContent="No activity yet.";
+  return;
+ }
+
  [...user.history].reverse().forEach(item=>{
   let p=document.createElement("p");
   p.className="notice";
@@ -256,75 +300,138 @@ function refresh(){
   h.appendChild(p);
  });
 }
+
 function choose(credits,price){
  chosen={credits,price};
- document.getElementById("packageSelected").textContent="$"+price+" / "+credits+" credits";
- document.getElementById("purchaseMessage").textContent="";
+
+ document.getElementById("packageSelected").textContent=
+  "$"+price+" / "+credits+" credits";
+
+ document.getElementById("purchaseMessage").innerHTML="";
 }
+
 function paymentNetworks(){
  let currency=document.getElementById("currency").value;
+
  let list={
   USDT:["TRON (TRC20)","Ethereum (ERC20)","BNB Smart Chain (BEP20)"],
   BTC:["Bitcoin"],
   ETH:["Ethereum"],
   BNB:["BNB Smart Chain"]
  };
+
  let select=document.getElementById("paymentNetwork");
  select.innerHTML="";
+
  list[currency].forEach(n=>select.add(new Option(n,n)));
 }
+
+/* Contact administrator instead of automatically adding credits */
 function testPurchase(){
+
  if(!chosen){
-  document.getElementById("purchaseMessage").textContent="Choose a package first.";
+  document.getElementById("purchaseMessage").textContent=
+   "Choose a package first.";
   return;
  }
- user=load()||user;
- user.credits+=chosen.credits;
- user.history.push("Local test credit addition: "+chosen.credits+" credits · "+document.getElementById("currency").value+" · "+document.getElementById("paymentNetwork").value);
- save();
- document.getElementById("purchaseMessage").textContent="Test credits added to your local account. No payment was made.";
- document.getElementById("purchaseMessage").className="success";
- refresh();
+
+ const msg=document.getElementById("purchaseMessage");
+
+ msg.className="notice";
+ msg.innerHTML="";
+
+ const paragraph=document.createElement("p");
+ paragraph.textContent=
+  "To add credits to your account, please contact the administrator on Telegram.";
+
+ const link=document.createElement("a");
+ link.href="https://t.me/gitflash";
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ link.className="contact-button";
+ link.textContent="Contact Admin";
+
+ msg.appendChild(paragraph);
+ msg.appendChild(link);
 }
+
 function assetNetworks(){
  let asset=document.getElementById("asset").value;
- let list=asset==="BTC"?["Bitcoin"]:["TRON (TRC20)","Ethereum (ERC20)","BNB Smart Chain (BEP20)"];
+
+ let list=asset==="BTC"
+  ?["Bitcoin"]
+  :["TRON (TRC20)","Ethereum (ERC20)","BNB Smart Chain (BEP20)"];
+
  let select=document.getElementById("network");
  select.innerHTML="";
+
  list.forEach(n=>select.add(new Option(n,n)));
 }
+
 function calculate(){
  let amount=Number(document.getElementById("amount").value);
  let credits=amount>0?Math.ceil(amount*0.15):0;
- document.getElementById("required").textContent=credits.toLocaleString();
+
+ document.getElementById("required").textContent=
+  credits.toLocaleString();
 }
+
 function createPreview(){
  user=load()||user;
+
  let amount=Number(document.getElementById("amount").value);
  let recipient=document.getElementById("recipient").value.trim();
  let credits=Math.ceil(amount*0.15);
+
  let msg=document.getElementById("toolMessage");
  msg.className="error";
- if(!(amount>0)){msg.textContent="Enter a valid amount.";return;}
- if(!recipient){msg.textContent="Enter a recipient address.";return;}
- if(credits>user.credits){
-  msg.textContent="Insufficient credits. You need "+credits+" credits. Please buy credits first.";
+
+ if(!(amount>0)){
+  msg.textContent="Enter a valid amount.";
   return;
  }
+
+ if(!recipient){
+  msg.textContent="Enter a recipient address.";
+  return;
+ }
+
+ if(credits>user.credits){
+  msg.textContent=
+   "Insufficient credits. You need "+credits+
+   " credits. Please buy credits first.";
+  return;
+ }
+
  user.credits-=credits;
- user.history.push("Transaction preview · "+document.getElementById("asset").value+" · "+document.getElementById("network").value+" · Amount "+amount+" · Recipient "+recipient+" · "+credits+" credits used · Not broadcast");
+
+ user.history.push(
+  "Transaction preview · "+
+  document.getElementById("asset").value+
+  " · "+document.getElementById("network").value+
+  " · Amount "+amount+
+  " · Recipient "+recipient+
+  " · "+credits+" credits used · Not broadcast"
+ );
+
  save();
+
  msg.className="success";
- msg.textContent="Preview created. Credits deducted locally. No cryptocurrency was sent.";
+ msg.textContent=
+  "Preview created. Credits deducted locally. No cryptocurrency was sent.";
+
  refresh();
 }
+
 function logout(){
  user=null;
  document.getElementById("pin").value="";
  show("home");
 }
+
 paymentNetworks();
 assetNetworks();
 </script>
+
 </body>
 </html>
