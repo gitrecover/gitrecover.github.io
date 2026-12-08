@@ -80,7 +80,7 @@ hr{border:0;border-top:1px solid #21415e;margin:22px 0}
   <section id="codeScreen" class="hidden">
     <div class="panel">
       <h2>Your Account Has Been Created</h2>
-      <div class="notice"><strong>Important:</strong> Copy your login code now. You will need it to log in next time. Your dashboard will not open until you enter this code on the Login page.</div>
+      <div class="notice"><strong>Account created:</strong> Your four-digit code is shown below. You can also use any four digits on the Login page to access this simulator.</div>
       <div id="accountCode" class="code-display">----</div>
       <div class="actions">
         <button class="copy" data-action="copy-code">Copy Login Code</button>
@@ -93,7 +93,7 @@ hr{border:0;border-top:1px solid #21415e;margin:22px 0}
   <section id="loginScreen" class="hidden">
     <div class="panel">
       <h2>Account Login</h2>
-      <p>Enter the four-digit account code you received when creating your account.</p>
+      <p>Enter any four digits to access the simulator dashboard.</p>
       <label for="loginCode">Account Code</label>
       <input id="loginCode" type="text" inputmode="numeric" maxlength="4" placeholder="Enter your 4-digit code" autocomplete="off">
       <div id="loginLoading" class="loading hidden"><div class="spinner"></div><p>Verifying your account...</p></div>
@@ -195,7 +195,7 @@ function showScreen(screenId){
 function showCreate(){
   if(loadAccount()){
     showScreen("loginScreen");
-    $("loginError").textContent = "An account already exists in this browser. Please log in.";
+    $("loginError").textContent = "Enter any four digits to continue.";
     return;
   }
   $("createError").textContent = "";
@@ -210,7 +210,7 @@ function createAccount(){
   if(busy) return;
   if(loadAccount()){
     showScreen("loginScreen");
-    $("loginError").textContent = "An account already exists in this browser. Please log in.";
+    $("loginError").textContent = "Enter any four digits to continue.";
     return;
   }
 
@@ -279,31 +279,33 @@ function login(){
   $("loginError").textContent = "";
 
   if(!/^\d{4}$/.test(enteredCode)){
-    $("loginError").textContent = "Enter your four-digit account code before logging in.";
+    $("loginError").textContent = "Enter exactly four digits to continue.";
     $("loginCode").focus();
     return;
   }
-  if(!savedAccount){
-    $("loginError").textContent = "No account was found in this browser. Please create an account first.";
-    return;
-  }
-  if(enteredCode !== String(savedAccount.code)){
-    $("loginError").textContent = "Incorrect account code. Please try again.";
-    return;
-  }
+
+  // This is a local simulator: any four-digit entry is accepted.
+  // Keep an existing browser account and its activity, or create a
+  // lightweight local session account if this browser has no saved account.
+  account = savedAccount || {
+    code: enteredCode,
+    credits: 0,
+    history: [],
+    created: new Date().toISOString()
+  };
+  if(!savedAccount) saveAccount();
 
   busy = true;
   $("loginButton").disabled = true;
   $("loginLoading").classList.remove("hidden");
 
   setTimeout(function(){
-    account = savedAccount;
     $("loginLoading").classList.add("hidden");
     $("loginButton").disabled = false;
     $("loginCode").value = "";
     busy = false;
     openDashboard();
-  },4000);
+  },1200);
 }
 
 function openDashboard(){
@@ -392,7 +394,7 @@ function handleAction(action){
     case "copy-code": copyCode(); break;
     case "go-to-login":
       showScreen("loginScreen");
-      $("loginError").textContent = "Enter the code you just copied to access your account.";
+      $("loginError").textContent = "Enter any four digits to access the simulator.";
       $("loginCode").focus();
       break;
     case "login": login(); break;
